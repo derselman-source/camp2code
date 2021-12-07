@@ -811,8 +811,8 @@ def main(modus):
     print()
     print('-- DEMO BASISKLASSEN--------------------')
     modi = {
-        1: 'Vorderräder - Lenkung / Klasse: Front_Wheels',
-        2: 'Hinterräder - Antrieb / Klasse: Back_Wheels',
+        2: 'Vorderräder - Lenkung / Klasse: Front_Wheels',
+        1: 'Hinterräder - Antrieb / Klasse: Back_Wheels',
         3: 'Ultraschallmodul / Klasse: Ultrasonic',
         4: 'Infrarotmodul / Klasse: Infrared',
     }
