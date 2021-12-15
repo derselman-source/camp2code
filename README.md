@@ -6,4 +6,5 @@
 ### Inhalt:
 - Anleitung Aufbau Bausatz
 - Lastenheft
-- Code: basisklassen.py
+- Präsentation der Ergebnisse
+- Code: basisklassen.py, start_after_boot.py, greet.py
