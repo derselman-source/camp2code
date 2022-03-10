@@ -1,9 +1,0 @@
-numpy
-matplotlib
-pandas
-plotly
-dash
-sklearn
-statsmodels
-tensorflow
-jupyter-server-proxy

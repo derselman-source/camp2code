@@ -1,2 +1,0 @@
-# enable tensorboard extension
-jupyter serverextension enable --sys-prefix tensorboardserverextension
