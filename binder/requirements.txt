@@ -6,4 +6,5 @@ dash
 sklearn
 statsmodels
 tensorflow
+tensorboard
 jupyter-server-proxy
