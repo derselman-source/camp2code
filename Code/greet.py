@@ -2,7 +2,7 @@
 #!/usr/bin/env python
 
 """
-Diese Programm nutzt nur Basisklassen.py!
+Dieses Programm nutzt nur Basisklassen.py!
 """
 print('Hallo! Das ist ein Test')
 print('RPiCar grüßt durch Wackeln mit den Vorderrädern!')
