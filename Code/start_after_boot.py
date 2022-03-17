@@ -3,7 +3,7 @@
 
 import os
 """
-Diese Programm starte ein Kommando mittels des Standard-Modul 'os'.
+Dieses Programm starte ein Kommando mittels des Standard-Modul 'os'.
 Der String command enthält ein Kommando in der Form, welches auch direkt im Terminal einzugeben ist.
 """
 
