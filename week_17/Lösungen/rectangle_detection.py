@@ -62,9 +62,9 @@ def show_image(image:np.array, color_space="rgb", cmap="gray", figsize=(15, 10))
 
 
 def biggest_contour(image: np.array, epsilon: float=0.018):
-    """Finds countours in an image an returns the 
+    """Finds contours in an binary-image an returns the 
     corner points and the area of the biggest rectangle 
-    detected in the image
+    detected in the image. Caution: Does not work with color images!
 
     Args:
         image (np.array): image where rectangles should be detected
@@ -89,7 +89,8 @@ def biggest_contour(image: np.array, epsilon: float=0.018):
 
 def order_corner_points(points: np.array):
     """Given a numpy array with the coordinates of 4 corner points
-    this function orders the point from upper right clockwise.
+    this function orders the point from lower left clockwise. This is the
+    order which is needed for the funtion warp_perspective()!
 
     1 --------- 2
     |           |
