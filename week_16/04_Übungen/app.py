@@ -11,7 +11,10 @@ from sklearn.preprocessing import StandardScaler
 import numpy as np
 
 
-# Laden des Modells und Standartisieren
+# Laden des Modells und standardisieren
+
+
+
 
 
 
