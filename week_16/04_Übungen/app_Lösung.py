@@ -84,8 +84,9 @@ def update_output_text(n_clicks, sensor_value_00, sensor_value_01, sensor_value_
     if n_clicks is None:
         return "Please enter a number", None
     else:
-        kmeans_class = clt.predict(
-            [[sensor_value_00, sensor_value_01, sensor_value_02, sensor_value_03, sensor_value_04]])
+        scaled_datapoint = sc.transform(np.array(
+            [sensor_value_00, sensor_value_01, sensor_value_02, sensor_value_03, sensor_value_04]).reshape(1, -1))
+        kmeans_class = clt.predict(scaled_datapoint)
         kmeans_class = kmeans_class[0]
         return f"You have entered: {sensor_value_00} {sensor_value_01} {sensor_value_02} {sensor_value_03} {sensor_value_04}. That is the Class {kmeans_class}", kmeans_class
 
