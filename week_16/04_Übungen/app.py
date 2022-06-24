@@ -11,15 +11,10 @@ from sklearn.preprocessing import StandardScaler
 import numpy as np
 
 
-clt = joblib.load("model.joblib")
-df = pd.read_csv("data.csv")
+# Laden des Modells und Standartisieren
 
-sc = StandardScaler()
-df_std = sc.fit_transform(df)
-df = pd.DataFrame(df_std, columns=df.columns)
 
-clt.fit(df.values)
-y_km = clt.predict(df)
+
 
 app = dash.Dash(
     __name__,
