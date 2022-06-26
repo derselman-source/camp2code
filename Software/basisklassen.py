@@ -1,13 +1,13 @@
 # coding=utf-8
 #!/usr/bin/env python
 '''
-    Information: Modules with base classes for project RPiCar
+    Information: Module mit Basisklassen für Projekt RPiCar
     File name: basisklassen.py
-    Author: Robert Heise, Tobias Venn, Florian Edenhofner (FIDA)
+    Author: Robert Heise (FIDA)
     Date created: 11/10/2021
-    Date last modified: 02/03/2022
+    Date last modified: 23/10/2021
     Python Version: 3.7
-    Usage: Base classes U4I/FIDA "Autonomous driving" with Sunfounder PiCar-S project phase 1
+    Usage: Basisklassen U4I/FIDA "Autonomens Fahren" mit Sunfounder PiCar-S Projektphase 1
 '''
 
 
@@ -17,27 +17,29 @@ import numpy as np
 import math
 import RPi.GPIO as GPIO
 import smbus
-import cv2
 
 
 class Ultrasonic(object):
-    """A class for the SunFounder ultrasonic modules
+    """Eine Klasse für das SunFounder Ultraschall-Module
 
     Attributes:
-        CHANNEL (int): GPIO-Channel of the ultra sonic module.
-        preparation_time (float): Waiting time in milliseconds before sending the ultrasound pulse.
-        impuls_length (float): Length of the ultrasound pulse.
-        timeout (float): waiting time before stopping the measurement in form of the maximum measurement duration.
+        CHANNEL (int): GPIO-Kanal des Ultraschall-Moduls. GPIO entsprechend des Sunfounder Setups gewählt.
+        preparation_time (float): Wartezeit in Millisekunden vor Aussenden des Ultraschall-Impulses.
+        impuls_length (float): Länge des Ultraschall-Impulses.
+        timeout (float): Wartezeit bis zum Abruch der Messung in Form der maximale Messdauer.
+    Methoden: 
+        distance[int]: Distanz in cm für eine Einzelmessung. Negative Werte für Fehler.
+        stop: Abschalten
     """
     CHANNEL = 20  # GPIO entsprechend des Sunfounder Setups
 
     def __init__(self, preparation_time: float = 0.01, impuls_length: float = 0.00001, timeout: float = 0.05) -> None:
-        """_summary_
+        """Konstruktors der Klasse Ultrasonic
 
         Args:
-        preparation_time (float): Waiting time in milliseconds before sending the ultrasound pulse. Defaults to 0.01.
-        impuls_length (float): Length of the ultrasound pulse. Defaults to 0.00001.
-        timeout (float): waiting time before stopping the measurement in form of the maximum measurement duration. Defaults to 0.05.
+            preparation_time (float): Wartezeit in Millisekunden vor Aussenden des Ultraschall-Impulses. Defaults to 0.01.
+            impuls_length (float): Länge des Ultraschall-Impulses. Defaults to 0.00001.
+            timeout (float): Wartezeit bis zum Abruch der Messung in Form der maximale Messdauer. Defaults to 0.05.
         """
         self.preparation_time = preparation_time
         self.implus_length = impuls_length
@@ -48,7 +50,7 @@ class Ultrasonic(object):
         """Returns distance in cm
 
         Returns:
-            [int]: Distance in cm for a single measurement. Negative values for errors.
+            [int]: Distanz in cm für eine Einzelmessung. Negative Werte für Fehler.
         """
         pulse_end = 0
         pulse_start = 0
@@ -82,7 +84,7 @@ class Ultrasonic(object):
             return -4
 
     def stop(self) -> None:
-        """Sets GPIO (channel) of the Raspberry to False and stops possible noise of the sensor (shutdown)
+        """Setzt GPIO (channel) des Raspberry auf False und beendet eventuell auftretende Geräusche des Sensor (Abschalten)
         """
         # Setzt GPIO als Output mit dem Wert False
         GPIO.setup(self.CHANNEL, GPIO.OUT)
@@ -100,39 +102,30 @@ class Ultrasonic(object):
             print('{} : {} {}'.format(i, distance, unit))
             time.sleep(.5)
 
-    """A class for the SunFounder infrared module.
-
-    Attributes:
-        ADDRESS (int): Address of the infrared module.
-        references (list): List of floats that serve as reference values.
-        bus (smbus): Bus of the infrared module.
-    """
 class Infrared(object):
-    """A class for the SunFounder infrared module.
+    """Eine Klasse für das SunFounder Infrarot-Modul
 
     Attributes:
-        ADDRESS (int): Address of the infrared module.
-        _bus (smbus): Bus of the infrared module.
-        _references (list): List of floats that serve as reference values.
-    Raises:
-        IOError: If the connection to the module cannot be established.
+        ADDRESS (int): Adresse des Infrarot-Moduls.
+        references (list): Liste von Float, die als Referenzwerte dienen.
+        bus (smbus): Bus des Infrarot-Moduls.
     """
     ADDRESS = 0x11
 
     def __init__(self, references: list = [300, 300, 300, 300, 300]) -> None:
-        """Constructor of the class Infrared
+        """Konstruktors der Klasse Infrared
 
         Args:
-            references (list, optional): List of floats to use as references. Defaults to [300, 300, 300, 300].
+            references (list, optional): Liste von Float, die als Referenzwerte dienen. Defaults to [300, 300, 300, 300, 300].
         """
         self._bus = smbus.SMBus(1)
         self._references = references
 
     def _read_raw(self) -> list:
-        """Reads the value of the infrared module as raw values.
+        """Liest den Wert des Infrarot-Moduls als raw ein.
 
         Returns:
-            [list]: List of bytes read in as raw values.
+            [list]: Liste von Bytes, die als raw eingelesen wurden.
         """
         for _ in range(0, 5):
             try:
@@ -148,16 +141,16 @@ class Infrared(object):
             return False
 
     def read_analog(self, trys: int = 5) -> list:
-        """Reads the value of the infrared module as analog.
+        """Liest den Wert des Infrarot-Moduls als analog ein.
 
         Args:
-            trys (int): number of attempts to establish the connection to the module. Defaults to 5.
+            trys (int): Anzahl der Versuche, die die Verbindung zum Modul aufzubauen. Defaults to 5.
 
         Raises:
-            IOError: If the connection to the module cannot be established.
+            IOError: Wenn die Verbindung zum Modul nicht aufgebaut werden kann.
 
         Returns:
-            [list]: List of bytes of the measurement of each sensor read in as analog values. 
+            [list]: Liste von Bytes der Messung der einzelnen Sensoren, die als analog eingelesen wurden. 
         """
         for _ in range(trys):
             raw_result = self._read_raw()
@@ -173,24 +166,25 @@ class Infrared(object):
         else:
             raise IOError("Line follower read error. Please check the wiring.")
 
+    # TODO Could also be done in class car!
     def read_digital(self) -> list:
-        """Reads the value of the infrared module as digital.
+        """Liest den Wert des Infrarot-Moduls als digital ein.
 
         Returns:
-            [list]: List of digitized measurement of the sensors using the reference as threshold.
+            [list]: Liste der digitalisierten Messung der Sensoren unter Verwendung der Referenz als Schwellwert
         """
         analog = np.array(self.read_analog())
         digital = np.where(analog < self._references, 1, 0)
         return list(digital)
 
     def get_average(self, mount: int = 10) -> list:
-        """Returns the mean value of the measurements.
+        """Gibt den Mittelwert der Messungen zurück.
 
         Args:
-            mount (int): Number of measurements taken. Defaults to 10.
+            mount (int): Anzahl der Messungen, die durchgeführt werden. Defaults to 10.
 
         Returns:
-            [float]: List of measurement as mean of 'mount' individual measurements.
+            [float]: Liste der Messung als Mittelwert von 'mount' Einzelmessungen
         """
         single_reads = []
         for _ in range(mount):
@@ -199,15 +193,15 @@ class Infrared(object):
         return list(single_reads.mean(axis=0))
 
     def set_references(self, ref: list) -> None:
-        """Sets the reference 'ref' as a list of float
+        """Setzt die Referenz 'ref' als Liste von Float
 
         Args:
-            ref (list): list of floats that are used as reference values.
+            ref (list): Liste von Float, die als Referenzwerte dienen.
         """
         self._references = ref
 
     def cali_references(self) -> None:
-        """Recording the reference
+        """Aufnahme der Referenz
         """
         input('Place on background:')
         background = self.get_average(100)
@@ -219,35 +213,36 @@ class Infrared(object):
         print('Reference:', self._references)
 
     def test(self) -> None:
-        """Tests the connection to the infrared module. Prints 10 measurements in 5 seconds.
+        """Testet die Verbindung zum Infrarot-Modul. Prints 10 measurements in 5 seconds.
         """
         for i in range(10):
             data = self.read_analog()
             print('{} : {}'.format(i, data))
             time.sleep(.5)
 
-
-class Front_Wheels(object):
-    """A class for the SunFounder steering of the front wheels. It allows maximum steering angles of 45°
+class FrontWheels(object):
+    """Eine Klasse für die SunFounder Lenkung der Vorderräder. Sie erlaubt maximale Lenkungswinkel von 45°
 
     Attributes:
-        FRONT_WHEEL_CHANNEL (int): Address of the front wheel module. From Sunfounder!
-        MAX_TURNING_ANGLE (int): Maximum steering angle. In order to avoid damage.
-        BUS_NUMBER (int): Bus of the front wheel module. From Sunfounder!
-        _straight_angle (int): Angle set as straight.
-        _turning_offset (int): Offset used to calculate the angle.
-        _servo (object): An object of the class Servo with the parameters FRONT_WHEEL_CHANNEL, BUS_NUMBER and _turning_offset
+        FRONT_LEFT_WHEEL_ADDRESS (int): Adresse des Vorderrad-Moduls für die linke Lenkung.
+        MAX_ANGLE (int): Maximale Lenkungswinkel.
+        BUS (smbus): Bus des Vorderrad-Moduls.
+        straight_angle (int): Winkel, der als geradeaus gesetzt wird.
+        turning_offset (int): Offset, der zur Berechnung des Winkels verwendet wird.
+    Methoden: 
+        turn: Setzen des Lenkwinkels (90 = geradeaus)
+        get_angles: Maximale Lenkwinkel
     """
 
-    FRONT_WHEEL_CHANNEL = 0
-    MAX_TURNING_ANGLE = 45
-    BUS_NUMBER = 1
+    FRONT_WHEEL_CHANNEL = 0  # from Sunfounder
+    MAX_TURNING_ANGLE = 45  # in order to avoid damage
+    BUS_NUMBER = 1          # from Sunfounder
 
     def __init__(self, turning_offset: int = 0) -> None:
-        """Setup channels and basic stuff
+        """setup channels and basic stuff
 
         Args:
-            turning_offset (int): Offset used to calculate the angle. Defaults to 0.
+            turning_offset (int): Offset, der zur Berechnung des Winkels verwendet wird. Defaults to 0.
         """
         self._straight_angle = 90
         self._turning_offset = turning_offset
@@ -256,10 +251,10 @@ class Front_Wheels(object):
         self._turning_max(self.MAX_TURNING_ANGLE)
 
     def _turning_max(self, angle: int) -> None:
-        """Sets the maximum and minimum steering angle to 'angle'.
+        """Setzt den maximalen und minimalen Lenkungswinkel auf 'angle'.
 
         Args:
-            angle (int): maximum steering angle.
+            angle (int): Maximaler Lenkungswinkel.
         """
         self._turning_max = angle
         self._min_angle = self._straight_angle - angle
@@ -267,13 +262,13 @@ class Front_Wheels(object):
         self._angles = {"left": self._min_angle, "straight": self._straight_angle, "right": self._max_angle}
 
     def turn(self, angle: int) -> int:
-        """Turn the front wheels to the given angle. Sets steering angle 'angle' as Int in the interval of 45-135° (90° straight ahead).
+        """Turn the front wheels to the giving angle. Setzt Lenkungswinkel 'angle' als Int im Interval von 45-135° (90° geradeaus).
 
         Args:
-            angle (int): steering angle to be set.
+            angle (int): Lenkwinkel, der gesetzt werden soll.
 
         Returns:
-            int: steering angle to be set
+            int: gesetzter Lenkwinkel
         """
         if angle == None:
             angle = self._straight_angle
@@ -285,15 +280,15 @@ class Front_Wheels(object):
         return angle
 
     def get_angles(self) -> dict:
-        """Returns the maximum steering angles.
+        """Gibt die maximalen Lenkungswinkel zurück.
 
         Returns:
-            [dict]: Dictionary of maximum steering angles
+            [dict]: Dictionary der maximalen Lenkungswinkel
         """
         return self._angles
 
     def test(self) -> None:
-        """Tests the connection to the front wheel module. Prints 10 measurements in 5 seconds.
+        """Testet die Verbindung zum Vorderrad-Modul. Prints 10 measurements in 5 seconds.
         """
         self.turn(90)
         print('angle : {}'.format(90))
@@ -308,21 +303,22 @@ class Front_Wheels(object):
 
 #import TB6612
 #import PCA9685
-class Back_Wheels(object):
+class BackWheels(object):
     """
-    A class for the SunFounder rear wheel drive.
+    Eine Klasse für den SunFounder Hinterradantrieb.
 
     Attributes:
-        MOTOR_A (int): address of the motor module for one side of the rear wheel.
-        MOTOR_B (int): Address of the motor module for the other side of the rear wheel.
-        PWM_A (int): Address of the PWM module for one side of the rear wheel.
-        PWM_B (int): Address of the PWM module for the other side of the rear wheel.
-        BUS_NUMBER (int): Bus number of the motor module.
-        forward_A (int): Direction of rotation for motor A.
-        forward_B (int): Direction of rotation for motor B.
-        left_wheel (object): An object of the class Motor
-        right_wheel (object): An object of the class Motor
-        speed (int): Speed of the motors.
+        MOTOR_A (int): Adresse des Motor-Moduls für eine Seite des Hinterrads.
+        MOTOR_B (int): Adresse des Motor-Moduls für die andere Seite des Hinterrads.
+        PWM_A (int): Adresse des PWM-Moduls für eine Seite des Hinterrads.
+        PWM_B (int): Adresse des PWM-Moduls für die andere Seite des Hinterrads.
+        BUS_NUMBER (int): Bus-Nummer des Motor-Moduls.
+        forward_A (int): Drehrichtung für Motor A.
+        forward_B (int): Drehrichtung für Motor B.
+    Methoden:
+        speed (int): Setzen/Abfrage der Geschwindigkeit der Motoren.
+        forward: vorwärts fahren
+        backward: rückwärts fahren
     """
     MOTOR_A = 17
     MOTOR_B = 27
@@ -336,8 +332,8 @@ class Back_Wheels(object):
         """Init the direction channel and pwm channel
 
         Args:
-            forward_A (int): 0,1 (Configuration of the rotation direction of a motor). Defaults to 0.
-            forward_B (int): 0,1 (Configuration of the rotation direction of the other motor). Defaults to 0.
+            forward_A (int):  0,1 (Konfiguration der Drehrichtung eines Motors). Defaults to 0.
+            forward_B (int):  0,1 (Konfiguration der Drehrichtung des anderen Motors). Defaults to 0.
         """
         self.forward_A = forward_A
         self.forward_B = forward_B
@@ -347,19 +343,19 @@ class Back_Wheels(object):
         self.pwm = PWM(bus_number=self.BUS_NUMBER)
 
         def _set_a_pwm(value) -> None:
-            """Sets the PWM values for motor A.
+            """Setzt die PWM-Werte für Motor A.
 
             Args:
-                value (int): PWM value for motor A.
+                value (int): PWM-Wert für Motor A.
             """
             pulse_wide = int(self.pwm.map(value, 0, 100, 0, 4095))
             self.pwm.write(self.PWM_A, 0, pulse_wide)
 
         def _set_b_pwm(value) -> None:
-            """Sets the PWM values for motor B.
+            """Setzt die PWM-Werte für Motor B.
 
             Args:
-                value (int): PWM value for motor B.
+                value (int): PWM-Wert für Motor B.
             """
             pulse_wide = int(self.pwm.map(value, 0, 100, 0, 4095))
             self.pwm.write(self.PWM_B, 0, pulse_wide)
@@ -369,19 +365,19 @@ class Back_Wheels(object):
         self._speed = 0
 
     def forward(self) -> None:
-        """Sets drive mode to forward. Move both wheels forward        
+        """Setzt Fahrmodus auf vorwärts. Move both wheels forward        
         """
         self.left_wheel.forward()
         self.right_wheel.forward()
 
     def backward(self) -> None:
-        """Sets drive mode to forward. Move both wheels forward        
+        """Setzt Fahrmodus auf rückwärts. Move both wheels backward
         """
         self.left_wheel.backward()
         self.right_wheel.backward()
 
     def stop(self) -> None:
-        """Sets the speed to 0.
+        """Setzt die Geschwindigkeit auf 0.
         """
         self.speed = 0
 
@@ -389,10 +385,10 @@ class Back_Wheels(object):
     def speed(self):
         """Gets the speed. 0-100. 0 is stop. 100 is max speed.
 
-        Use as getter: Int=BW.speed 
+        Verwendung als getter: Int=BW.speed 
 
         Returns:
-            int: speed of the motors.
+            int: Geschwindigkeit der Motoren.
         """
         return self._speed
 
@@ -400,20 +396,20 @@ class Back_Wheels(object):
     def speed(self, speed):
         """Sets the speed. 0-100. 0 is stop. 100 is max speed. It also sets the speed of the left and right back wheels.
 
-        Use as setter: BW.speed=Int
+        Verwendung als setter: BW.speed=Int
 
         Args:
-            speed (int): speed of the motors.
+            speed (int): Geschwindigkeit der Motoren.
         """
         self._speed = speed
         self.left_wheel.speed = self._speed
         self.right_wheel.speed = self._speed
 
     def test(self, t: int = 1) -> None:
-        """Tests setting the speed. Tests driving forward and backward for t seconds.
+        """Testet das setzten der Geschwindigkeit. Testet forwärts und rückwärts Fahren für t Sekunden.
 
         Args:
-            t (int): time in seconds to drive. Defaults to 1.
+            t (int): Zeit in Sekunden, die gefahren werden soll. Defaults to 1.
         """
         self.speed = 30
         self.forward()
@@ -876,12 +872,9 @@ class PWM(object):
 @click.command()
 @click.option('--modus', '--m', type=int, default=None, help="Startet Test für Klasse direkt.")
 def main(modus):
-    """Function for testing the base classes
-
-
-    Args:
-        modus (int): The mode that can be choosen by the user
     """
+    Test der Basisklassen
+        """
     print('-- DEMO BASISKLASSEN--------------------')
     modi = {
         0: 'Ausrichtung der Servo der Lenkung',
@@ -910,7 +903,7 @@ def main(modus):
 
     if modus == 0:
         print('Ausrichtung der Vorderräder')
-        fw = Front_Wheels()
+        fw = FrontWheels()
         fw.turn(45)
         time.sleep(.5)
         fw.turn(135)
@@ -924,14 +917,14 @@ def main(modus):
         x = input('ACHTUNG! Das Auto wird ein Stück fahren!\n Dücken Sie ENTER zum Start.')
         print('Test Hinterräder')
         if x == '':
-            bw = Back_Wheels()
+            bw = BackWheels()
             bw.test()
         else:
             print('Abruch.')
 
     if modus == 2:
         print('Test Vorderräder')
-        fw = Front_Wheels()
+        fw = FrontWheels()
         fw.test()
 
     if modus == 3:
