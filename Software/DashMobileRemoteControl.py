@@ -3,6 +3,7 @@
 # Allows recording of images
 # Author Robert Heise
 # BaseCar needs methode get_status
+# Dash 2.4.1
 
 import os.path
 import json
@@ -11,7 +12,7 @@ import dash
 from dash import html, dcc
 import dash_bootstrap_components as dbc
 from dash.dependencies import Output, Input, State
-from dash import callback_context,ctx
+from dash import callback_context
 from flask import Flask, Response, request
 import dash_daq as daq
 import socket
