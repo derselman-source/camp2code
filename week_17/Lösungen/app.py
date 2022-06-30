@@ -105,6 +105,8 @@ app.layout = html.Div([
             'width': '25%',
             }
         ),
+
+        # Solution C3
         dbc.Col([
             html.H5(id="detected-text"),
         ],
@@ -135,6 +137,7 @@ def update_output(content):
     Input('v-range-slider', 'value'), Input('canny-range-slider', 'value'),
     Input('peri-slider', 'value'),
 )
+# Solution C2
 def update_output(image, h, s, v, canny, peri_factor):
     h_low, h_up = h
     s_low, s_up = s
@@ -148,15 +151,16 @@ def update_output(image, h, s, v, canny, peri_factor):
         preprocessed_image = color_filter(img, h_low, s_low, v_low, h_up, s_up, v_up)
         edges_image, points = detect_plate(preprocessed_image, canny_lower, canny_upper, peri_factor)
 
-        cropped = crop_image(img, points)
         corner_points = order_corner_points(points)
         plate = warp_perspective(img, corner_points, width=img.shape[1], height=img.shape[0])
+        
     
         fig1 = px.imshow(preprocessed_image)
         fig2 = px.imshow(edges_image)
         fig3 = px.imshow(plate)
 
-        plate_gray = cv2.bitwise_not(cv2.cvtColor(cropped, cv2.COLOR_RGB2GRAY))
+        # Solution C3
+        plate_gray = cv2.bitwise_not(cv2.cvtColor(plate, cv2.COLOR_RGB2GRAY))
         detected_text =  pytesseract.image_to_string(plate_gray, config='--psm 11 --oem 1 -l deu')
         
         return fig1, fig2, fig3, detected_text

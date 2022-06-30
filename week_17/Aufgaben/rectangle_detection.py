@@ -29,26 +29,33 @@ def biggest_contour(image: np.array, epsilon: float=0.018):
         epsilon: Parameter specifying the approximation accuracy. This is the maximum distance between the original curve and its approximation
 
     Returns:
-        biggest: np.array with the corner points of the biggest rectangle (unordered)
+        corners_biggest_object: np.array with the corner points of the biggest rectangle (unordered)
         max_area: area of the biggest rectangle in pixels
     """
     contours, _ = cv2.findContours(image, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE) #cv2.RETR_EXTERNAL
-    biggest = np.zeros((4, 2), dtype="float32")
+    corners_biggest_object = np.zeros((4, 2), dtype="float32")
     max_area = 0
 
     for cnt in contours:
+        # Area of the found objects
         area = cv2.contourArea(cnt)
+
+        # Perimeter of the object 
         peri = cv2.arcLength(cnt, True)
+
+        # smoothing of original contour
         approx = cv2.approxPolyDP(cnt, epsilon*peri, True)
+
+
         if area > max_area and len(approx) == 4:
-            biggest = approx
+            corners_biggest_object = approx
             max_area = area
-    return biggest, max_area
+    return corners_biggest_object, max_area
 
 def order_corner_points(points: np.array):
     """Given a numpy array with the coordinates of 4 corner points
     this function orders the point from lower left clockwise. This is the
-    order which is needed for the funtion warp_perspective()!
+    order which is needed for the function warp_perspective()!
 
     1 --------- 2
     |           |
