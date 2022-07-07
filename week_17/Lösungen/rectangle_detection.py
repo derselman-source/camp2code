@@ -3,6 +3,7 @@ import numpy as np
 import base64
 import matplotlib.pyplot as plt
 
+# Solution B1
 def color_filter(image, h_low=0, s_low=0, v_low=45,
                         h_up=255, s_up=40, v_up=160):
     # Convert to HSV 
@@ -20,7 +21,7 @@ def color_filter(image, h_low=0, s_low=0, v_low=45,
 
     return result
 
-
+# Solution B3
 def detect_plate(image, lower=100, upper=200, epsilon=0.018):
 
     # Copy the Image
@@ -37,11 +38,6 @@ def detect_plate(image, lower=100, upper=200, epsilon=0.018):
 
     return image_contours, plate
 
-def crop_image(image, corners):
-    x, y, w, h = cv2.boundingRect(corners)
-    cropped = image[y:y+h, x:x+w]
-    return cropped
-        
 
 def show_image(image:np.array, color_space="rgb", cmap="gray", figsize=(15, 10)):
     """Plots the given image. You can specify which color-space the image is in.
@@ -59,8 +55,6 @@ def show_image(image:np.array, color_space="rgb", cmap="gray", figsize=(15, 10))
     elif color_space == "bgr":
         plt.imshow(image[:,:, ::-1], cmap=cmap)
         
-
-
 def biggest_contour(image: np.array, epsilon: float=0.018):
     """Finds contours in an binary-image an returns the 
     corner points and the area of the biggest rectangle 
@@ -71,26 +65,33 @@ def biggest_contour(image: np.array, epsilon: float=0.018):
         epsilon: Parameter specifying the approximation accuracy. This is the maximum distance between the original curve and its approximation
 
     Returns:
-        biggest: np.array with the corner points of the biggest rectangle (unordered)
+        corners_biggest_object: np.array with the corner points of the biggest rectangle (unordered)
         max_area: area of the biggest rectangle in pixels
     """
     contours, _ = cv2.findContours(image, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE) #cv2.RETR_EXTERNAL
-    biggest = np.zeros((4, 2), dtype="float32")
+    corners_biggest_object = np.zeros((4, 2), dtype="float32")
     max_area = 0
 
     for cnt in contours:
+        # Area of the found objects
         area = cv2.contourArea(cnt)
+
+        # Perimeter of the object 
         peri = cv2.arcLength(cnt, True)
+
+        # smoothing of original contour
         approx = cv2.approxPolyDP(cnt, epsilon*peri, True)
+
+
         if area > max_area and len(approx) == 4:
-            biggest = approx
+            corners_biggest_object = approx
             max_area = area
-    return biggest, max_area
+    return corners_biggest_object, max_area
 
 def order_corner_points(points: np.array):
     """Given a numpy array with the coordinates of 4 corner points
     this function orders the point from lower left clockwise. This is the
-    order which is needed for the funtion warp_perspective()!
+    order which is needed for the function warp_perspective()!
 
     1 --------- 2
     |           |
@@ -117,7 +118,6 @@ def order_corner_points(points: np.array):
 
     return rect
 
-
 def show_points(image: np.array, points:np.array):
     """Adds points in the given image at the given coordinates
 
@@ -135,8 +135,6 @@ def show_points(image: np.array, points:np.array):
         image_copy = cv2.putText(image_copy, str(i), c, cv2.FONT_HERSHEY_SIMPLEX, fontScale = 1, color=(0, 255, 0), thickness=2)
     
     show_image(image_copy)
-
-    # return image_copy
 
 def warp_perspective(image:np.array, corner_points: np.array, width: int=595, height: int=842): 
     """Warps the perspective of skewed image to a front view.
