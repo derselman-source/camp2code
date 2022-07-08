@@ -1,5 +1,5 @@
 # Übungsaufgaben
-# Coach Market: Selbstlernphase 3 - Woche 18
+# Coach Market 18 - Building Image Classification Solution 2
 
 ## Übersicht
 
@@ -96,6 +96,10 @@ if __name__ == "__main__":
     app.run()
 
 ```
+Für die Installation von Flask folgenden Befehl ausführen:
+```
+pip3 install Flask
+```
 
 ## Vorgehen auf dem Raspberry Pi
 
@@ -125,16 +129,30 @@ Wechseln Sie dazu das Verzeichnis.
 
 Vorgehen wie in Aufgabe 1, jeodch die Dash App aus Woche 17 nutzen. 
 
-Tipp: Es ist hilfreich einen debian-based Container zu erstellen, um Tesseract zu installieren (`apt-get install tesseract-ocr`).
+Tipp: Es ist hilfreich einen debian-based Container zu erstellen, um Tesseract installieren zu können (https://hub.docker.com/_/debian).
+
+Installation von tesseract unter Linux: 
+
+```
+sudo apt-get install tesseract-ocr
+sudo apt-get install tesseract-ocr-deu
+pip install pytesseract
+```
+
 
 # Aufgabe C (optional): Erstellen einer ausführbaren Datei
 
 Das Ziel der Aufgabe ist das Erstellen einer einzelnen ausführbaren Datei aus einer der beiden Dash Apps.
 
-Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen.
-https://pyinstaller.org/en/stable/usage.html
-Hilfreich ist unter anderem der Flag `--onefile`
+Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html).
 
+
+Hilfreich ist unter anderem der Flag `--onefile`.
+
+Installation:
+```
+pip3 install pyinstaller
+```
 
 **C1**: Erstellen Sie je nach genutzen Betriebssystem eine Executable für eine Python App. 
 
@@ -170,6 +188,5 @@ Das Procfile ist eine Textdatei namens `Procfile`, die sich im Stammverzeichnis 
 **D4**: Heroku-Deployment: Push des Repositorys auf heroku.com
 
 Stellen Sie Ihre Anwendung bereit und öffnen Sie die erstellte Webseite.
-
 
 
