@@ -1,5 +1,5 @@
 # Übungsaufgaben
-# Coach Market 18 - Building Image Classification Solution 2
+# Coach Market 18 - Deployment
 
 ## Übersicht
 
@@ -103,10 +103,10 @@ pip3 install Flask
 
 ## Vorgehen auf dem Raspberry Pi
 
-**A1**: Ordnerstruktur anlegen. 
-Wechseln Sie in das Verzeichnis mit dem Befehl `cd`
+**A1**: Anpassen der Python Datei so, dass sie auch außerhalb des Raspberry Pi's abgerufen werden kann.
 
-**A2**: Anpassen der Python Datei so, dass sie auch außerhalb des Raspberry Pi's abgerufen werden kann.
+**A2**: Ordnerstruktur anlegen. 
+Wechseln Sie in das Verzeichnis mit dem Befehl `cd`
 
 **A3**: Dockerfile erstellen
 
@@ -126,17 +126,26 @@ Wechseln Sie dazu das Verzeichnis.
 
 **B1**: Erstellen Sie aus der App von Woche 17 ein Container.
 
+Gehen Sie wie in Aufgabe 1 vor, nutzen Sie jedoch die App aus Woche 17.
 
-Vorgehen wie in Aufgabe 1, jeodch die Dash App aus Woche 17 nutzen. 
+Nutzen Sie außerdem Debian als Basis (statt des einfachen Python basierten OS): https://hub.docker.com/_/debian
+Setzen Sie zudem das ARG DEBIAN_FRONTEND auf noninteractive, um etwaige Dialoge bei zusätzlichen Installationen
+zu vermeiden (https://docs.docker.com/engine/reference/builder/#arg). 
 
-Tipp: Es ist hilfreich einen debian-based Container zu erstellen, um Tesseract installieren zu können (https://hub.docker.com/_/debian).
+Um Tesseract nutzen zu können muss das "leere" Debian OS noch einige Aktualisierungen durchlaufen und es müssen 
+einige Pakete nachinstalliert werden. 
 
-Installation von tesseract unter Linux: 
+Verfassen Sie daher das Dockerfile so, dass folgende Anweisungen ausgeführt werden:
 
 ```
-sudo apt-get install tesseract-ocr
-sudo apt-get install tesseract-ocr-deu
-pip install pytesseract
+update -y
+install apt-utils -y
+install python-opencv -y
+install tesseract-ocr -y
+install tesseract-ocr-deu -y
+update -y
+install -y python3-pip python-dev build-essential
+install -y libjpeg-dev zlib1g-dev
 ```
 
 
@@ -144,10 +153,10 @@ pip install pytesseract
 
 Das Ziel der Aufgabe ist das Erstellen einer einzelnen ausführbaren Datei aus einer der beiden Dash Apps.
 
-Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html).
+Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
 
 
-Hilfreich ist unter anderem der Flag `--onefile`.
+Hilfreich ist unter anderem der Flag `--onefile`, damit nur eine Datei erstellt wird, die ausgeführt werden kann.
 
 Installation:
 ```
@@ -188,5 +197,3 @@ Das Procfile ist eine Textdatei namens `Procfile`, die sich im Stammverzeichnis 
 **D4**: Heroku-Deployment: Push des Repositorys auf heroku.com
 
 Stellen Sie Ihre Anwendung bereit und öffnen Sie die erstellte Webseite.
-
-
