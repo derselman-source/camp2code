@@ -18,6 +18,7 @@ Wir werden die folgenden Aufgabenblöcke bearbeiten:
 **D (optional): Deployen einer App auf einer Platform as a Service (PaaS)**
 
 
+
 ## Installation von Docker auf dem Pi
 
 ### Installation:
@@ -38,7 +39,9 @@ sudo apt install -t buster-backports libseccomp2
 Nun den Pi neustarten.
 
 
-### Normalen User hinzufügen
+### Normalen User hinzufügen, um ohne Sudo Befehle ausführen zu können
+
+Username auf dem Raspberry: "pi"
 
 ```bash
 sudo usermod -aG docker pi
@@ -138,14 +141,14 @@ einige Pakete nachinstalliert werden.
 Verfassen Sie daher das Dockerfile so, dass folgende Anweisungen ausgeführt werden:
 
 ```
-update -y
-install apt-utils -y
-install python-opencv -y
-install tesseract-ocr -y
-install tesseract-ocr-deu -y
-update -y
-install -y python3-pip python-dev build-essential
-install -y libjpeg-dev zlib1g-dev
+RUN apt update -y
+RUN apt install apt-utils -y
+RUN apt install python3-opencv -y
+RUN apt install tesseract-ocr -y
+RUN apt install tesseract-ocr-deu -y
+RUN apt update -y
+RUN apt install -y python3-pip python-dev build-essential
+RUN apt install -y libjpeg-dev zlib1g-dev
 ```
 
 

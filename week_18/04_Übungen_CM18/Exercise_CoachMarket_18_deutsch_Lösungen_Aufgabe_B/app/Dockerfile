@@ -5,17 +5,17 @@ ARG DEBIAN_FRONTEND=noninteractive
 # set the working directory in the container
 WORKDIR /root/
 
-RUN apt-get update -y
-RUN apt-get install apt-utils -y
-RUN apt-get install python3-opencv -y
-RUN apt-get install tesseract-ocr -y
-RUN apt-get install tesseract-ocr-deu -y
+RUN apt update -y
+RUN apt install apt-utils -y
+RUN apt install python3-opencv -y
+RUN apt install tesseract-ocr -y
+RUN apt install tesseract-ocr-deu -y
 
 # install dependencies
 #RUN pip install --upgrade pip setuptools wheel
-RUN apt-get update -y
-RUN apt-get install -y python3-pip python-dev build-essential
-RUN apt-get install -y libjpeg-dev zlib1g-dev
+RUN apt update -y
+RUN apt install -y python3-pip python-dev build-essential
+RUN apt install -y libjpeg-dev zlib1g-dev
 
 # copy the dependencies file to the working directory
 COPY requirements.txt .
