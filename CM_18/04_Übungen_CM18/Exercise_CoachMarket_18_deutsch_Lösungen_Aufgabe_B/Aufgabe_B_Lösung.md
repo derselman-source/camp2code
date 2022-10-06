@@ -1,51 +1,21 @@
-# Lösung zu Aufgabe B: Docker Container aus der Dash App von Woche 17 erstellen
+# Lösung zu Aufgabe B: Erstellen einer ausführbaren Datei
 
-Diese Lösung gibt die Schritte zum lösen der Aufgabe B an.
+Diese Datei gibt die Schritte zum lösen der Aufgabe an.
 
-**1.**: Ordnerstruktur anlegen
-
-In der Lösung wurde ein Ordner app und files angelegt. In app befindet sich das Dockerfile und die requirements.txt Datei. In files befindet sich die app.py Datei.
+**B1**: Erstellen Sie je nach genutzen Betriebssystem eine Executable für eine Python App. 
 
 
-**2.**: Dockerfile erstellen
-
-**3.**: Image erzeugen (Nicht auf duckerhub.com veröffentlichen, sondern lokal nutzen!)
-
-
-In den Ordner `app` navigieren.
+In den Ordner `app/files` navigieren.
 
 ```
-docker build -t myappcv .
+pyinstaller --onefile app.py
 ```
 
-Anzeigen der Images:
+**B2**: Eine solche  Executable kann schließlich geteilt und auf anderen Geräten ausgeführt werden.
 
-```
-docker images
-```
+Ausführen und testen.
 
-**4.**: Container lokal deployen
+**B3**: Was fällt an der Datei auf?
 
-```
-docker container run -p 5555:5000 --name myappcv myappcv
-```
+Sehr große Datei, weil der Python-Interpreter und alle importierten Module in der ausführbaren Datei enthalten sind.
 
-Bei Bedarf mit -d starten, um den Container detached laufen zu lassen.
-
-
-Läuft der Container?
-```
-docker ps
-```
-
-
-**5.**: Webseite auf einem anderen Gerät aufrufen
-
-Über die IP abrufen und anschauen.
-
-
-**6.**: Docker Container beenden
-
-```
-docker container stop myappcv
-```

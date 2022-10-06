@@ -11,9 +11,9 @@ Wir werden die folgenden Aufgabenblöcke bearbeiten:
 
 **A: Docker Container mit vorgegebener Flask App erstellen**
 
-**B: Docker Container aus der Dash App von Woche 17 erstellen**
+**B: Erstellen einer ausführbaren Datei**
 
-**C (optional): Erstellen einer ausführbaren Datei**
+**C (optional): Docker Container aus der Dash App von Woche 17 erstellen**
 
 **D (optional): Deployen einer App auf einer Platform as a Service (PaaS)**
 
@@ -125,9 +125,31 @@ Wechseln Sie dazu das Verzeichnis.
 **A8**: Docker Container stoppen
 
 
-# Aufgabe B: Docker Container aus der Dash App von Woche 17 erstellen
 
-**B1**: Erstellen Sie aus der App von Woche 17 ein Container.
+
+# Aufgabe B: Erstellen einer ausführbaren Datei
+
+Das Ziel der Aufgabe ist das Erstellen einer einzelnen ausführbaren Datei aus einer der beiden Dash Apps.
+
+Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
+
+
+Hilfreich ist unter anderem der Flag `--onefile`, damit nur eine Datei erstellt wird, die ausgeführt werden kann.
+
+Installation:
+```
+pip3 install pyinstaller
+```
+
+**B1**: Erstellen Sie je nach genutzen Betriebssystem eine Executable für eine Python App. 
+
+**B2**: Eine solche  Executable kann schließlich geteilt und auf anderen Geräten ausgeführt werden.
+
+**B3**: Was fällt an der Datei auf?
+
+# Aufgabe C (optional): Docker Container aus der Dash App von Woche 17 erstellen
+
+**C1**: Erstellen Sie aus der App von Woche 17 ein Container.
 
 Gehen Sie wie in Aufgabe 1 vor, nutzen Sie jedoch die App aus Woche 17.
 
@@ -150,28 +172,6 @@ RUN apt update -y
 RUN apt install -y python3-pip python-dev build-essential
 RUN apt install -y libjpeg-dev zlib1g-dev
 ```
-
-
-# Aufgabe C (optional): Erstellen einer ausführbaren Datei
-
-Das Ziel der Aufgabe ist das Erstellen einer einzelnen ausführbaren Datei aus einer der beiden Dash Apps.
-
-Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
-
-
-Hilfreich ist unter anderem der Flag `--onefile`, damit nur eine Datei erstellt wird, die ausgeführt werden kann.
-
-Installation:
-```
-pip3 install pyinstaller
-```
-
-**C1**: Erstellen Sie je nach genutzen Betriebssystem eine Executable für eine Python App. 
-
-**C2**: Eine solche  Executable kann schließlich geteilt und auf anderen Geräten ausgeführt werden.
-
-**C3**: Was fällt an der Datei auf?
-
 
 # Aufgabe D (optional): Deployen einer App auf einer Platform as a Service (PaaS)
 
