@@ -3,7 +3,7 @@
 ## Projekt Phase 1
 
 ### Inhalt:
-- Anleitung Aufbau Bausatz
+- Anleitung Projektphase 1
 - Lastenheft
 - Agende der Projektphase
 - Code: basisklassen.py, start_after_boot.py, greet.py, config.json
