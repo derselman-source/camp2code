@@ -948,10 +948,10 @@ def main(modus):
                 turning_offset = data["turning_offset"]
                 forward_A = data["forward_A"]
                 forward_B = data["forward_B"]
-                print("Test der Lenkkalibrierung in config.json")
-                print("Turning Offset: ", turning_offset)
-                print("Forward A: ", forward_A)
-                print("Forward B: ", forward_B)
+                print("Daten in config.json:")
+                print(" - Turning Offset: ", turning_offset)
+                print(" - Forward A: ", forward_A)
+                print(" - Forward B: ", forward_B)
         except:
             print("Keine geeignete Datei config.json gefunden!")
         else:
@@ -960,8 +960,6 @@ def main(modus):
             time.sleep(1)
             bw = BackWheels(forward_A=forward_A, forward_B=forward_B)
             bw.test()
-            print('Ende des Tests der Vorderräder und Hinterräder')
-
 
 if __name__ == '__main__':
     main()
