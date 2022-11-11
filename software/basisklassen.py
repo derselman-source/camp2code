@@ -43,7 +43,12 @@ class Ultrasonic(object):
         GPIO.setmode(GPIO.BCM)
 
     def distance(self) -> int:
-        """Returns distance in cm
+        """Returns distance in cm or an error.
+        Error types:
+            -1: Low signal and timeout reached
+            -2: High signal and timeout reached
+            -3: Negative distance
+            -4: Error in time measurement
 
         Returns:
             [int]: Distance in cm for a single measurement. Negative values for errors.
@@ -60,11 +65,11 @@ class Ultrasonic(object):
 
         timeout_start = time.time()
         while GPIO.input(self.CHANNEL) == 0:
-            pulse_start = time.time()
+            pulse_start = time.time()          
             if pulse_start - timeout_start > self.timeout:
                 return -1
         while GPIO.input(self.CHANNEL) == 1:
-            pulse_end = time.time()
+            pulse_end = time.time()          
             if pulse_end - timeout_start > self.timeout:
                 return -2
 
@@ -72,11 +77,11 @@ class Ultrasonic(object):
             pulse_duration = pulse_end - pulse_start
             distance = pulse_duration * 100 * 343.0 / 2
             distance = int(distance)
-            if distance >= 0:
+            if distance >= 0:              
                 return distance
-            else:
+            else:              
                 return -3
-        else:
+        else:          
             return -4
 
     def stop(self) -> None:
@@ -218,7 +223,7 @@ class Infrared(object):
             time.sleep(.5)
 
 
-class Front_Wheels(object):
+class FrontWheels(object):
     """A class for the SunFounder steering of the front wheels. It allows maximum steering angles of 45°
 
     Attributes:
@@ -301,7 +306,7 @@ class Front_Wheels(object):
 
 #import TB6612
 #import PCA9685
-class Back_Wheels(object):
+class BackWheels(object):
     """
     A class for the SunFounder rear wheel drive.
 
@@ -877,12 +882,12 @@ def main(modus):
     """
     print('-- DEMO BASISKLASSEN--------------------')
     modi = {
-        0: 'Ausrichtung der Servo der Lenkung',
+        0: 'Ausrichtung der Servo der Lenkung auf Geradeaus',
         1: 'Test Hinterräder - Antrieb / Klasse: Back_Wheels',
         2: 'Test Vorderräder - Lenkung / Klasse: Front_Wheels',
         3: 'Test Ultraschallmodul / Klasse: Ultrasonic',
         4: 'Test Infrarotmodul / Klasse: Infrared',
-        5: 'Test der Lenkkalibrierung in config.json',
+        5: 'Test Kombination Hinterräder und Vorderräder',
     }
 
     if modus == None:
@@ -893,18 +898,18 @@ def main(modus):
         print('--' * 20)
 
     while modus == None:
-        modus = input('Wähle  (Andere Taste für Abbruch): ? ')
-        if modus in ['0', '1', '2', '3', '4', '5']:
+        try:
+            modus_list = list(modi.keys())
+            modus = int(input('Wähle  (Andere Taste für Abbruch): ? '))
+            modus = modus_list[modus]
             break
-        else:
-            modus = None
+        except:
             print('Getroffene Auswahl nicht möglich.')
             quit()
-    modus = int(modus)
 
     if modus == 0:
         print('Ausrichtung der Vorderräder')
-        fw = Front_Wheels()
+        fw = FrontWheels(turning_offset=turning_offset)
         fw.turn(45)
         time.sleep(.5)
         fw.turn(135)
@@ -918,14 +923,14 @@ def main(modus):
         x = input('ACHTUNG! Das Auto wird ein Stück fahren!\n Dücken Sie ENTER zum Start.')
         print('Test Hinterräder')
         if x == '':
-            bw = Back_Wheels()
+            bw = BackWheels(forward_A=forward_A, forward_B=forward_B)
             bw.test()
         else:
             print('Abruch.')
 
     if modus == 2:
         print('Test Vorderräder')
-        fw = Front_Wheels()
+        fw = FrontWheels(turning_offset=turning_offset)
         fw.test()
 
     if modus == 3:
@@ -939,23 +944,25 @@ def main(modus):
         irm.test()
     
     if modus == 5:
-        with open("config.json", "r") as f:
-            data = json.load(f)
-            turning_offset = data["turning_offset"]
-            forward_A = data["forward_A"]
-            forward_B = data["forward_B"]
-            print("Test der Lenkkalibrierung in config.json")
-            print("Turning Offset: ", turning_offset)
-            print("Forward A: ", forward_A)
-            print("Forward B: ", forward_B)
-
-        fw = Front_Wheels(turning_offset=turning_offset)
-        fw.test()
-        time.sleep(1)
-        bw = Back_Wheels(forward_A=forward_A, forward_B=forward_B)
-        bw.test()
-
-        print('Ende des Tests der Lenkkalibrierung in config.json')
+        try:
+            with open("config.json", "r") as f:
+                data = json.load(f)
+                turning_offset = data["turning_offset"]
+                forward_A = data["forward_A"]
+                forward_B = data["forward_B"]
+                print("Test der Lenkkalibrierung in config.json")
+                print("Turning Offset: ", turning_offset)
+                print("Forward A: ", forward_A)
+                print("Forward B: ", forward_B)
+        except:
+            print("Keine geeignete Datei config.json gefunden!")
+        else:
+            fw = FrontWheels(turning_offset=turning_offset)
+            fw.test()
+            time.sleep(1)
+            bw = BackWheels(forward_A=forward_A, forward_B=forward_B)
+            bw.test()
+            print('Ende des Tests der Vorderräder und Hinterräder')
 
 
 if __name__ == '__main__':
