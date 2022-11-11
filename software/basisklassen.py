@@ -887,7 +887,7 @@ def main(modus):
         2: 'Test Vorderräder - Lenkung / Klasse: Front_Wheels',
         3: 'Test Ultraschallmodul / Klasse: Ultrasonic',
         4: 'Test Infrarotmodul / Klasse: Infrared',
-        5: 'Test Kombination Hinterräder und Vorderräder',
+        5: 'Test Kombination Hinterräder und Vorderräder unter Verwendung von config.json',
     }
 
     if modus == None:
@@ -914,13 +914,11 @@ def main(modus):
         time.sleep(.5)
         fw.turn(135)
         time.sleep(.5)
-        print('Servo der Lenkung auf 90 Grad/geradeaus ausgerichtet! (CRTL-C zum beenden)')
-        while True:
-            fw.turn(90)
-            time.sleep(1)
+        fw.turn(90)
+        x=input('Servo der Lenkung auf 90 Grad/geradeaus ausgerichtet! (ENTER zum beenden)')
 
     if modus == 1:
-        x = input('ACHTUNG! Das Auto wird ein Stück fahren!\n Dücken Sie ENTER zum Start.')
+        x = input('ACHTUNG! Das Auto wird ein Stück fahren!\n Drücken Sie ENTER zum Start.')
         print('Test Hinterräder')
         if x == '':
             bw = BackWheels()
