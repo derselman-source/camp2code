@@ -909,7 +909,7 @@ def main(modus):
 
     if modus == 0:
         print('Ausrichtung der Vorderräder')
-        fw = FrontWheels(turning_offset=turning_offset)
+        fw = FrontWheels()
         fw.turn(45)
         time.sleep(.5)
         fw.turn(135)
@@ -923,14 +923,14 @@ def main(modus):
         x = input('ACHTUNG! Das Auto wird ein Stück fahren!\n Dücken Sie ENTER zum Start.')
         print('Test Hinterräder')
         if x == '':
-            bw = BackWheels(forward_A=forward_A, forward_B=forward_B)
+            bw = BackWheels()
             bw.test()
         else:
             print('Abruch.')
 
     if modus == 2:
         print('Test Vorderräder')
-        fw = FrontWheels(turning_offset=turning_offset)
+        fw = FrontWheels()
         fw.test()
 
     if modus == 3:
