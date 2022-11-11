@@ -908,7 +908,7 @@ def main(modus):
             quit()
 
     if modus == 0:
-        print('Ausrichtung der Vorderräder')
+        print('Der Servomotor wird nach rechts und links bewegt und dann auf geradeus ausgerichtet.')
         fw = FrontWheels()
         fw.turn(45)
         time.sleep(.5)
