@@ -18,7 +18,7 @@ card = dbc.Card(
             [
                 html.H4("Eichhörnchen", className="card-title"),
                 html.P(
-                    "Dies ist ein Beispiel für das Element Card aus Bootstrap CSS.",
+                    "Guten Tag",
                     className="card-text",
                 ),
             ]

@@ -2,7 +2,7 @@ from dash import Dash,dcc,html
 from dash.dependencies import Input, Output
 import plotly.express as px
 df = px.data.stocks()
-app = dash.Dash()
+app = Dash()
 
 #Layoutbeschreibung mit Id's und Dropout-Element
 app.layout = html.Div(
