@@ -10,7 +10,7 @@ app.layout = html.Div(
         html.H1(children='Eine Beispiel-App',
                 style={'textAlign': 'center', 'marginTop': 40, 'marginBottom': 40}),
         html.H2(children='Wissenswertes'),    
-        html.Div(children='Beipieltext. Dash ist ein tolles Ding!'),
+        html.Div(children='Beispieltext. Dash ist ein tolles Ding!'),
     ]
 )
 
