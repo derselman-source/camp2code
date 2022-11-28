@@ -3,7 +3,7 @@
 ## Projekt Phase 1
 
 ### Inhalt:
-- Agende Projektphase
+- Agende Projektphase 1
 - Anleitung Projektphase 1
 - Lastenheft
 - Einführung Git/GitHub
