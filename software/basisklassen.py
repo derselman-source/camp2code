@@ -30,8 +30,7 @@ class Ultrasonic(object):
     CHANNEL = 20
 
     def __init__(self, preparation_time: float = 0.01, impuls_length: float = 0.00001, timeout: float = 0.05) -> None:
-        """_summary_
-
+        """
         Args:
         preparation_time (float): Waiting time in milliseconds before sending the ultrasound pulse. Defaults to 0.01.
         impuls_length (float): Length of the ultrasound pulse. Defaults to 0.00001.
@@ -887,7 +886,7 @@ def main(modus):
         2: 'Test Vorderräder - Lenkung / Klasse: Front_Wheels',
         3: 'Test Ultraschallmodul / Klasse: Ultrasonic',
         4: 'Test Infrarotmodul / Klasse: Infrared',
-        5: 'Test Kombination Hinterräder und Vorderräder unter Verwendung von config.json',
+        5: 'Test Hinter- und Vorderräder unter Verwendung der Konfigurationen in config.json',
     }
 
     if modus == None:
@@ -924,7 +923,7 @@ def main(modus):
             bw = BackWheels()
             bw.test()
         else:
-            print('Abruch.')
+            print('Abbruch.')
 
     if modus == 2:
         print('Test Vorderräder')
@@ -955,9 +954,13 @@ def main(modus):
         except:
             print("Keine geeignete Datei config.json gefunden!")
         else:
+            print("Test der Vorderräder:")
+            x = input(' Drücken Sie ENTER zum Start.')
             fw = FrontWheels(turning_offset=turning_offset)
             fw.test()
             time.sleep(1)
+            print("Test der Hinterräder:")
+            x = input(' ACHTUNG! Das Auto wird ein Stück fahren!\n Drücken Sie ENTER zum Start.')
             bw = BackWheels(forward_A=forward_A, forward_B=forward_B)
             bw.test()
 
