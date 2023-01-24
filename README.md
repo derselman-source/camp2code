@@ -7,8 +7,8 @@ Dieser Branch dient dem Testen der Funktionsfähigkeit einzelner Autos im Rahmen
 ### Komponenten des Autos
 Das Auto hat vier Komponenten, welche in unterschiedlicher Art und Weise angesteuert und mit Energie versorgt werden.
 
-|Komponente|Energieversorgung||
-|-|-|-|
+|Komponente|Energieversorgung|
+|-|-|
 Hinterradantrieb |nur durch Akkus
 Lenkung | nur durch Akkus
 Ultraschallmodul | Akkus order RPi
@@ -29,11 +29,29 @@ Wahlweise kann auf RPi remote zu gegriffen werden (siehe Anleitung_Projektphase1
 Um diesen Branch dieses Repository auf den RPi zu übertragen
 - starten Sie den RPi
 - öffen Sie ein Terminal und
-- führen die die folgende Kommandozeile aus
+- führen Sie die folgende Kommandozeile in einem Ornder Ihrer Wahl aus
 
-> git clone 
+> git clone https://gitlab.com/u4i/camp2code.git
+
+Als Resultat steht nun im gewählten Ordner der Unterordner _camp2code_ zur Verfügung.
 
 #### Installation notwendiger Software
+Installieren Sie nun alle notwendigen Softwarepakte auf dem RPi, in dem Sie die folgenden Kommandozeilen im Terminal ausführen. 
+
+Update des Betriebsystems
+> sudo apt-get update
+
+Python3
+> sudo apt-get install python3
+
+NumPy
+> pip3 install numpy
+
+(Zu Durchführung eine Funktionstest des Auto müssen nicht alle in der Anleitung_Projektphase1.pdf aufgeführten Softwarepakte installiert werden.)
+
+### Test der Funktionstüchtigkeit eines Auto
+
+
 
 ### Gesamtinhalt dieses Branches:
 - Agende Projektphase 1 (Überblick zur Projektphase)
