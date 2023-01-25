@@ -25,6 +25,14 @@ Die Erstellung einer solchen Karte ist im Dokument **Anleitung_Projektphase1.pdf
 Die SD-Karte kann dann in den SD-Slot des RPi gesteckt und der RPi im Netz- oder Batteriebetrieb gestartet werden.
 Wahlweise kann auf RPi *remote* zu gegriffen werden (siehe Anleitung_Projektphase1.pdf Abschnitt 5).
 
+#### **Konfiguration des Raspberry Pi's**
+Im Konfigurationsmenü des RPi müssen die Schnittstellen
+- I2C
+- Kamera
+Wählen Sie dazu im Menü die Punkte "Einstellungen" und dann "Schnittstellen".
+aktiviert werden. ES können auch alle Punkte aktiviert werden.
+Danach sollte ein Neustart erfolgen.
+
 #### **Installation weiterer notwendiger Software**
 Installieren Sie nun alle notwendigen Softwarepakte auf dem RPi, indem Sie die folgenden Kommandozeilen im Terminal ausführen. Diese Softwarepakete werden für Ausführung der oben erwähnten Pythonprogramme benötigt.
 
@@ -50,7 +58,7 @@ Das Repository *camp2code* enthält u.a. die Pythonprogramme für die Durchführ
 Als Resultat steht nun im gewählten Ordner der Unterordner _camp2code_ zur Verfügung, welche die für das Testen notwendigen Pythonprogramme enthält.
 
 ### **B) Anmerkung zur Funktion eines Autos**
-Das Auto hat vier Komponenten, welche in unterschiedlicher Art und Weise angesteuert und mit Energie versorgt werden. Im Batteriemodus werden Raspberry Pi (RPi), Hinterrad und Lenkung mit Energie versorgt. Das Ultraschall- und das Infrarotmodul werden über den RPi versorgt. Entsprechend können Lenkung und Hinterradantrieb nur im Batteriebetrieb geprüft werden! Das Ultraschall- und das Infrarotmodul können auch im Netzbetrieb (direkte Stromversorgung des RPi) betrieben werden.
+Das Auto hat verschiedene Komponenten, welche in unterschiedlicher Art und Weise angesteuert und mit Energie versorgt werden. Im Batteriemodus werden Raspberry Pi (RPi), Hinterrad und Lenkung mit Energie versorgt. Das Ultraschall- und das Infrarotmodul werden über den RPi versorgt. Entsprechend können Lenkung und Hinterradantrieb nur im Batteriebetrieb geprüft werden! Das Ultraschall- und das Infrarotmodul können auch im Netzbetrieb (direkte Stromversorgung des RPi) betrieben werden. Der Korrekte Anschluss der Kamera ist in *Anleitung_Projektphase2.pdf* beschrieben.
 
 |Komponente|Energieversorgung|
 |-|-|
@@ -58,16 +66,17 @@ Hinterradantrieb |nur durch Akkus
 Lenkung | nur durch Akkus
 Ultraschallmodul | Akkus oder Netz
 Infrarotmodul | Akkus oder Netz
+Kamera|Akkus oder Netz
 
-Um die korrekte Funktion des Autos zu gewährleisten, muss das Auto korrekt aufgebaut und die Kabel korrekt angeschlossen sein. Der korrekte Aufbau ist im Dokument Dokument *Anleitung_Aufbau_Auto.pdf* beschrieben. Der korrekte Anschluss der Kabel kann im Dokument *Anleitung_Aufbau_Auto.pdf* Seite 20-24, oder alternativ *Anleitung_Projektphase1.pdf* Seite 16-19 nachgeschlagen werden.
+Um die korrekte Funktion des Autos zu gewährleisten bzw. diese testen zu können, muss das Auto korrekt aufgebaut und die Kabel korrekt angeschlossen sein. Der korrekte Aufbau ist im Dokument *Anleitung_Aufbau_Auto.pdf* beschrieben. Der korrekte Anschluss der Kabel kann im Dokument *Anleitung_Aufbau_Auto.pdf* Seite 20-24, oder alternativ *Anleitung_Projektphase1.pdf* Seite 16-19 nachgeschlagen werden.
 
-Zusätzlich werden besitzt jedes einzelen Auto spezielle Konfigurationsparameter, welche in der der Datei *config.json* beschrieben sind und für jedes Auto ermittelt werden. Sie umfassen zu einen die Drehrichtung der Hinterräder (foward_A,forward_B) und einen Offset für den Lenkwinkel (turning_offset). Diese Offset bewirkt, dass das Auto mit dem setzten der Lenkwinkels auf 90° geradeaus fährt. Es stellt ein Lenkwinkeljustierung dar mit welcher der Lenkwinkel um etwas 20 - 30 Grad° korrigiert werden kann.
+Zusätzlich werden besitzt jedes einzelen Auto spezielle Konfigurationsparameter, welche in der der Datei *config.json* beschrieben sind und für jedes Auto ermittelt werden. Sie umfassen zu einen die Drehrichtung der Hinterräder (forward_A,forward_B) und einen Offset für den Lenkwinkel (turning_offset). Dieser Offset bewirkt, dass das Auto mit dem setzen der Lenkwinkels auf 90° geradeaus fährt. Er stellt eine Lenkwinkeljustierung dar, mit welcher der Lenkwinkel um etwa +/-20 Grad° korrigiert werden kann. Diese Konfigurationparameter müssen im Normalfall jedoch für das Testen nicht ermittelt werden.
 
 ### **C) Verwendung des Testprogramm**
 Um die Testsoftware zu starten, führen Sie die folgenden Kommandozeile im Terminal aus:
 > python3 basisklassen.py
 
-Das Programm fordert Sie dann zur Auswahl der zu testenden Komponenten auf. Alternativ kann der jeweilige Programmmodus direkt z.B. mittles
+Das Programm fordert Sie dann zur Auswahl der zu testenden Komponenten auf. Alternativ kann der jeweilige Programmmodus direkt z.B. mittels
 > python3 basisklassen.py --m 3
 
 gestartet werden (Hier beispielhaft der Modus 3 für das Ultraschallmodul.). Mittels
@@ -79,40 +88,47 @@ erhalten Sie eine Hilfe.
 
 |Modus|Komponente|Effekt|Anmerkung
 |-|-|-|-|
-|0||Ausrichtung der Servo der Lenkung auf geradeaus|wird für Montage des Lenkhebels benötigt
+|0||Ausrichtung der Servo der Lenkung auf geradeaus|Wird für Montage des Kipphebels der Lenkung benötigt.
 |1|Test Hinterräder|Hinterräder drehen sich vorwärts und rückwärts entsprechend der Ausgaben des Programmes. | **Nur im Batteriemodus!** Bei niedrigen Batterieladestand kann die Bewegung unterbleiben! Diese Modus nutzt nicht die für jedes Auto spezifischen Konfigurationsparameter *forward_A* und *forward_B*. Entsprechen können sich die Räder in die falsche Richtung drehen.
 |2|Test Vorderräder|Lenkungen entsprechend der Ausgabe des Programms. Erst geradeaus, dann von rechts nach links in kleinen Schritten und final wieder geradeaus|**Nur im Batteriemodus!** Dieser Modus verwendet nicht den Konfigurationsparameter *turning_offset*. Entsprechend kann es zu Abweichungen im Lenkwinkel kommen.
-|3|Ultraschallmodul|Ausgabe von 10 Messwerte des Sensors in cm|Sollte etwas im Abstand von 50-100 cm senkrecht auf eine flache Oberfläche zeigen, um hinreichend gut zu funktionieren. Einzelne Fehlerwerte sind akzeptabel.
+|3|Ultraschallmodul|Ausgabe von 10 Messwerte des Sensors in cm|Sollte etwa im Abstand von 50-100 cm senkrecht auf eine flache Oberfläche zeigen, um hinreichend gut zu funktionieren. Einzelne Fehlerwerte sind akzeptabel und erklären sich durch die Einfachheit des Sensors.
 |4|Infrarotmodul|Ausgabe von 10 mal 5 Messwerten für 5 Sensoren|Die Sensoren messen die Helligkeit. Es sollte für aussreichend Helligkeit gesorgt werden.
-|5|Hinter- und Vorderräder| Antrieb und Lenkung unter Verwendung der Konfigurationsparameter in *config.json*| Dieser Modus kann verwendet werden, um die Konfigurationsparameter zu ermitteln.
+|5|Hinter- und Vorderräder| Antrieb und Lenkung unter Verwendung der Konfigurationsparameter in *config.json*| Dieser Modus kann verwendet werden, um die Konfigurationsparameter in der Datei *config.json* zu ermitteln.
+
+#### **Test der Kamera**
+Zum Testen der Kamera kann das Programm kann folgende Komandozeile verwerdet werden.
+> raspstill -o test.jpg
+
+Es sollte die Datei *test.jpg* erzeugt werden, welche entsprechend ein Bild enthält, welche das aufgenommene Motiv korrekt darstellt.
 
 ### **D) Testdurchführung**
-Folgend ein Vorschlag für die Durchführung für ein Auto. Die Konfigurationsparameter müssen nicht ermittelt werden.
+Folgend ein Vorschlag für die Testdurchführung eines Autos. Die für jedes Auto spezifischen Konfigurationsparameter müssen dazu nicht ermittelt werden.
 
 |Schritt|Beschreibung|Anmerkung|
 |-|-|-|
-|1|Prüfen des korrekten Aufbau mechanischer Komponenten|siehe Dokument *Anleitung_Aufbau_Auto.pdf*|
+|1|Prüfen des korrekten Aufbau mechanischer Komponenten|siehe Dokument *Anleitung_Aufbau_Auto.pdf*. Besonders der Kipphebel der Lenkung am Servomotor sollte geprüft werden. Diese muss in Fahrtrichtung zeigen und die Lenkstange entsprechend in Fahrtrichtung vor der Servo positioniert sein.|
 |2|Prüfen des korrekten Anschluss aller Kabel|siehe Dokument *Anleitung_Aufbau_Auto.pdf* Seite 20-24, oder alternativ *Anleitung_Projektphase1.pdf* Seite 16-19|
 |3|Anschluss von Monitor, Tastatur und Maus|Falls *remote* auf RPI zugegriffen wird entfällt dieser Schritt.
 |4|Batterien einlegen|
 |5|Einschalten des Batteriebetriebs| 
-|6|Prüfungen aller Dioden an den einzlnen Platinen/Modulen|Bei korrekter Stromversorgung müssen an allen einzelnen Platinen Dioden leuchten. (Im Netzbetrieb des RPi ist das nicht der Fall!) Falls eine Diode nicht leuchtet liegt ein Problem mit der Engerieversorgung der jeweiligen Platine vor.
+|6|Prüfungen aller Dioden an den einzlnen Platinen/Modulen|Bei korrekter Stromversorgung müssen an allen einzelnen Platinen Dioden leuchten. (Im Netzbetrieb des RPi ist das nicht der Fall!) Falls eine Diode nicht leuchtet liegt ein Problem mit der Energieversorgung der jeweiligen Platine vor.
 |7|Prüfung der roten Diode am RPi| Die rote Diode am RPi muss durchgegehend leuchten. Falls sie flackert ist die Spannungversorgung des RPi zu gering.
 |8|Prüfung der grünen Diode am RPi|Die grüne Diode zeigt den Zugriff auf die SD-Karte an. Während des Bootvorgangs flackert diese grüne Diode entsprechend.
-|6|Öffnen eines Terminals 
-|7|Prüfung des Hinterradantriebs mittels Testprogramm Modus 1|Die Räder müssen sich nicht zwingend in die richtige Richtung drehen. Die zugehörigen Konfigurationsparameter werden durch die TEilnehmer ermittelt. |
-|8|Prüfung der Lenkungmittels Testprogramm Modus 2|Eine auftretenden Abweichung im Lenkwinkel sollte gering sein, sodass sie mittels des Konfigurationsparameters *turning_offset* korrigiert werden kann.
-|9|Prüfung des Ultraschallmoduls mittels Testprogramm Modus 3|Sollte etwas im Abstand von 50-100 cm senkrecht auf eine flache Oberfläche zeigen, um hinreichend gut zu funktionieren. Einzelne Fehlerwerte sind akzeptabel. Für größere Entfernungen über 2m dürfen Fehlermeldungen auftreten.|
-|10|Prüfung des Infrarotmoduls mittels Testprogramm Modus 4|Die Sensoren messen die Helligkeit. Es sollte für aussreichend Helligkeit gesorgt werden. Es empfiehlt sich ein helles Blattpapier mit einem dunkelen etwas 1 bis 2 cm breitem Streifen unter dem Sensor entlang zu bewegen. Entpsrechend soltten die Messwerte variieren.
+|6|Öffnen eines Terminals| Gegebensfall kann zuvor eine Remoteverbindun mit dem RPi hergestellt werden.
+|7|Prüfung des Hinterradantriebs mittels Testprogramm Modus 1|Die einzelnen Räder müssen sich nicht zwingend in die richtige Richtung drehen. Die Drehrichtung wird durch die Konfigurationsparameter *forward_A* udn forward_B* festgelegt. Diese werden durch die Teilnehmer ermittelt. |
+|8|Prüfung der Lenkung mittels Testprogramm Modus 2| Das Auto sollte jeweils 45° nach rechts und links lenken können. Eine auftretenden Abweichung im Lenkwinkel sollte gering sein, sodass sie mittels des Konfigurationsparameters *turning_offset* korrigiert werden kann.
+|9|Prüfung des Ultraschallmoduls mittels Testprogramm Modus 3|Sollte etwa im Abstand von 50-100 cm senkrecht auf eine flache Oberfläche zeigen, um hinreichend gut zu funktionieren. Einzelne Fehlerwerte sind akzeptabel. Für größere Entfernungen über 2m dürfen Fehlermeldungen auftreten.|
+|10|Prüfung des Infrarotmoduls mittels Testprogramm Modus 4|Die Sensoren messen die Helligkeit. Es sollte für aussreichend Helligkeit gesorgt werden. Es empfiehlt sich z.B. ein helles Blatt Papier mit einem dunkeln etwa 1 bis 2 cm breitem Streifen unter dem Sensor entlang zu bewegen. Entsprechend sollten die Messwerte variieren.
+|11|Test der Kamera|Das erzeugte Bild sollte korrekt dargestellt werden.
 
 #### **Bekannte Fehler**
 
 |Fehlerquelle| Wirkung|
 |-|-|
-|defekte Platine ROBOTS HATS| verschiedenen Platinen werden nicht mit Strom versorgt, Lenkung und Antrieb funtionieren garnicht
-|rote Diode am RPi flackert|Es gibt ein Problem mit der Spannung, welche durch die Batterien bereitgestellt werden.|
-|Lenkung beweggt sich, aber nicht richtig|Lenkstange falsch montiert, Kipphebel auf Servo zeigt in falsche Richtung|
-|Lenkung bewegt sich, aber in eine Richtung wird nicht der volle volle Lenkwinkel erreicht.| Kipphebel wurde falsch montiert (*siehe auch Anleitung_Aufbau_Auto.pdf*).
+|defekte Platine ROBOTS HATS (direkt auf RPi)| verschiedenen Platinen werden nicht mit Strom versorgt, Lenkung und Antrieb funtionieren garnicht
+|rote Diode am RPi flackert|Es gibt ein Problem mit der Spannungsversorgung durch die Batterien|
+|Lenkung bewegt sich, aber nicht richtig|Lenkstange falsch montiert, Kipphebel auf Servo zeigt in falsche Richtung|
+|Lenkung bewegt sich, aber in eine Richtung wird nicht der volle Lenkwinkel erreicht.| Kipphebel der Lenkung wurde falsch montiert. Bei der Befestigung wurde die Servo nicht auf Position *geradeaus* gestellt. (*siehe auch Anleitung_Aufbau_Auto.pdf*).
 
 ## **Gesamtinhalt dieses Branches**:
 - *Agenda_Projektphase_1.pdf* (Überblick zur Projektphase)
