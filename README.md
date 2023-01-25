@@ -121,7 +121,7 @@ Folgend ein Vorschlag für die Testdurchführung eines Autos. Die für jedes Aut
 |10|Prüfung des Infrarotmoduls mittels Testprogramm Modus 4|Die Sensoren messen die Helligkeit. Es sollte für aussreichend Helligkeit gesorgt werden. Es empfiehlt sich z.B. ein helles Blatt Papier mit einem dunkeln etwa 1 bis 2 cm breitem Streifen unter dem Sensor entlang zu bewegen. Entsprechend sollten die Messwerte variieren.
 |11|Test der Kamera|Das erzeugte Bild sollte korrekt dargestellt werden.
 
-#### **Bekannte Fehler**
+#### **Bekannte Fehlerquellen**
 
 |Fehlerquelle| Wirkung|
 |-|-|
