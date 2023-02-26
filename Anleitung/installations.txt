@@ -52,7 +52,7 @@ sudo apt-get install python3-dev
 ## Tensorflow 2.4
 
 pip3 install https://github.com/lhelontra/tensorflow-on-arm/releases/download/v2.4.0/tensorflow-2.4.0-cp37-none-linux_armv7l.whl
-pip3 isntall --upgrade numpy
+pip3 install --upgrade numpy
 
 ## OpenCV
 
