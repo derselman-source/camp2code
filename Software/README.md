@@ -25,7 +25,7 @@ The car is controlled by the keyboard.
 The app allows to record images as JPG while driving and includes the steering as well as the speed as a part of the name of the JPG-file.
 
 Additional Python pakeges required:
-- pip3 install dash-extension=0.0.71
+- pip3 install dash-extensions==0.0.70
 
 ## DashmobileRemoteControl
 
@@ -36,6 +36,6 @@ The car is controlled by serveral buttons on the screen. The key controller is a
 The app allows to record images as JPG while driving and includes the steering as well as the speed as a part of the name of the JPG-file.
 
 Additional Python pakeges required:
-- pip3 install dash==2.4.1
+- pip3 install dash
 - pip3 install dash-renderjson
 - pip3 install dash-daq
