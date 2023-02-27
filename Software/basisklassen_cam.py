@@ -57,7 +57,7 @@ class Camera(object):
         
     def get_frame(self) -> np.array:
         """
-        Reads frame from camera, applies tranformations to it and returns die resulting frame
+        Reads frame from camera, applies transformations to it and returns die resulting frame
         """
         if self.__skip_frame:
             for i in range(int(self.__skip_frame)):
