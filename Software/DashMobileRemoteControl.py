@@ -32,7 +32,7 @@ print('CREATION CAR/CAMERA:')
 cfile = 'config.json'
 print(' - config:',cfile)
 car = BaseCar(config=cfile)
-config_cam=dict(skip_frame=2,buffersize=1,colorspace='bgr',height=640,width=480)
+config_cam=dict(skip_frame=2,buffersize=1,colorspace='bgr',height=480,width=640)
 cam = Camera(**config_cam)
 cam.recording = False
 cam.runName = 'DMRC'                # Part of string representing the name of the saved images

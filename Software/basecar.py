@@ -142,7 +142,7 @@ class BaseCar():
             ValueError: if angle is not an integer
         """
         try:
-            self.__steering_angle = float(angle)
+            self.__steering_angle = int(angle)
             if angle == None:
                 self.__front_wheels.turn(self.__steering_angle)
             else:
