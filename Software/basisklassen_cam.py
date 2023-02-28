@@ -21,7 +21,7 @@ class Camera(object):
     """ Klasse für die Abfrage der Kamera mittels OpenCV
 
     Args:
-        devicenumber int: Identifier for camera (OpenCV VideoCaputure)
+        devicenumber int: Identifier for camera (OpenCV VideoCapture)
         buffersize int : Größe des Videobuffers (OpenCV VideoCapture)
         skip_frame int : Anzahl der zu verwerfenden Bilder bei Ausführung von get_frame
         height, width int: Höhe und Breite des Bildes
@@ -32,6 +32,7 @@ class Camera(object):
         get_jpeg: Rückgabe eines Bildes als jpeg 
         release: Freigabe der Kamera
         get_size (int,int): Rückgabe des Bildgröße
+        get_size: Rückgabe der verwendeten Bildgröße
         check bool: Rückgabe von True wenn Kamera erreichbar
         
     """
@@ -40,24 +41,26 @@ class Camera(object):
         self.__skip_frame = skip_frame
         self.__devicenumber = devicenumber
         self.__VideoCapture = cv2.VideoCapture(devicenumber) # wrong devidenumber -> Warning: can't open camera by index
-        if height:
-            self.__VideoCapture.set(cv2.CAP_PROP_FRAME_WIDTH, height)
-        if width:
-            self.__VideoCapture.set(cv2.CAP_PROP_FRAME_HEIGHT, width)
-        self.__VideoCapture.set(cv2.CAP_PROP_BUFFERSIZE,1)
         self.__imgsize = (int(self.__VideoCapture.get(cv2.CAP_PROP_FRAME_WIDTH)),int(self.__VideoCapture.get(cv2.CAP_PROP_FRAME_HEIGHT)))
+        if width:
+            self.__VideoCapture.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+            self.__imgsize = (self.__imgsize[0],width)
+        if height:
+            self.__VideoCapture.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+            self.__imgsize = (height,self.__imgsize[1])
+        self.__VideoCapture.set(cv2.CAP_PROP_BUFFERSIZE,1)
         self.__flip = flip
         self.__colorspace = colorspace or 'bgr'
         
     def get_size(self) -> tuple:
         """
-        Return size of the frames
+        Return size of image returned be get_frame
         """
         return self.__imgsize
-        
+    
     def get_frame(self) -> np.array:
         """
-        Reads frame from camera, applies transformations to it and returns die resulting frame
+        Reads frame from camera, applies tranformations to it and returns die resulting frame
         """
         if self.__skip_frame:
             for i in range(int(self.__skip_frame)):
@@ -65,10 +68,12 @@ class Camera(object):
         _, frame = self.__VideoCapture.read()
         if self.__flip:
             frame = cv2.flip(frame, -1)
-        if self.__colorspace is 'rgb':
+        if self.__colorspace == 'rgb':
             frame = cv2.cvtColor(frame,cv2.COLOR_BGR2RGB)
         elif self.__colorspace == 'gray':
             frame = cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+        else:
+            pass
         return frame
     
     def get_jpeg(self) -> np.array:
