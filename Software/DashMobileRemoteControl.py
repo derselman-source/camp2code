@@ -387,6 +387,7 @@ def shutdown_server(n_clicks):
     Raises:
         RuntimeError: If the server runtime is not corret
     """
+    # This works in development mode only!
     if n_clicks > 0:
         print('...shut down')
         car.stop()
@@ -413,7 +414,7 @@ def generate_camera_image(cam):
         frame = cam.get_frame()
         cam.imageNumber += 1
         if cam.recording and car.speed > cam.recordSpeed and cam.imageNumber % cam.k == 0:
-            currentTime = datetime.now().strftime("%Y%m%d_%H:%M:%S")
+            currentTime = datetime.now().strftime("%Y%m%d_%H-%M-%S")
             
             status = car.get_status()
             filename = 'IMG_{}_{}_{}_{:04d}_S{}_A{}.jpg'.format(cam.runName,cam.runID,currentTime,cam.imageNumber,status['speed'],status['angle'])

@@ -59,7 +59,7 @@ def save_image(image_id, run_id, frame):
         run_id: String with the run id
         frame: Frame from the camera
     """
-    current_time = datetime.now().strftime("%Y%m%d_%H:%M:%S")
+    current_time = datetime.now().strftime("%Y%m%d_%H-%M-%S")
     path = './images/'
     filename = 'IMG_{}_{}_{}_{:04d}_S{}_A{}.jpg'.format('DRC',run_id,current_time,image_id,car.speed,car.steering_angle)
     imwrite(path + filename, frame)

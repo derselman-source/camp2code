@@ -37,7 +37,9 @@ print(' - x/y: save frames on/off')
 config_cam=dict(skip_frame=2,buffersize=1,colorspace='rgb')
 cam = Camera(**config_cam)
 endThreatFlag = False
-imageFolder='./images/'
+fileFolder = os.path.dirname(os.path.realpath(__file__))
+imageFolder=fileFolder+'/images/'
+print(os.getcwd())
 runID = str(uuid.uuid4())[:8]
 runName = 'SRC'
 imageCounter = 0
@@ -48,8 +50,10 @@ print('-'*30)
 print('PARAMETER CAM:')
 print(' - runID:',runID)
 print(' - runName:',runName)
+print(' - fileFolder',fileFolder)
 print(' - imageFolder:',imageFolder)
 print(' - sleepTime:',sleepTime)
+print(' - speedToSave:',speedToSave)
 
 # Function can access all variables defined outside the function
 # Var:imageCounter is defined as global in order to allow the Func:runSRC the access its value defined in Func:threadFunc
@@ -61,10 +65,11 @@ def threadFunc():
         if takeImagesWhileDriving and speed >= speedToSave:
             angle = car.steering_angle
             frame = cam.get_frame()
-            currentTime = datetime.now().strftime("%Y%m%d_%H:%M:%S")
+            currentTime = datetime.now().strftime("%Y%m%d_%H-%M-%S")
             imageCounter += 1
             filename = 'IMG_{}_{}_{}_{:04d}_S{}_A{}.jpg'.format(runName,runID,currentTime,imageCounter,speed,angle)
             imwrite(imageFolder+filename,frame)
+            print(imageFolder+filename)
         sleep(sleepTime)
     print(' - thread closing',endThreatFlag,runID)
 
