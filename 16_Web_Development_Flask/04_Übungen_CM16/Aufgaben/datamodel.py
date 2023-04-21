@@ -1,0 +1,28 @@
+import json
+from collections import UserList
+
+class MyListDB(UserList):
+    """Extends a UserList in order to allow reading data from a json and saving to a json
+    Provides the same functionality as usual lists"""
+    def __init__(self,filename_json = 'filename_json'):
+        """Constructor: Reads data from specific json file containing lists of dictionaries 
+        and creates a list containing these dictionaries"""
+        self.filename_json = filename_json
+        with open(filename_json, 'r',encoding='utf-8') as f:
+            data = json.load(f)
+        super().__init__(data)
+    
+    def save_to_file(self,filename=None):
+        """Saves the current state to a json file"""
+        json_string = json.dumps(self.data)
+        with open(filename or self.filename_json, 'w') as outfile:
+            outfile.write(json_string)
+
+    def delete_by_index(self,index):
+        """Deletes element of given index"""
+        del self.data[index]
+
+if __name__ == "__main__":
+    db = MyListDB(filename_json = 'datamodel.json')
+    print(type(db))
+    print(db)
