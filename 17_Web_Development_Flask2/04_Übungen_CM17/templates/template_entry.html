@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <title>single entry</title>
+</head>
+<body>
+    <p>
+        <small>
+            Dies ist eine Beispielwebseite für den Coachmarket 16 "Building Web-Applications I."
+        </small>
+    </p>
+    <p>
+        <a href="{{url_for('start')}}">Startseite</a>
+    </p>
+    <h2>Eintrag</h2>
+    <p> 
+        Index: {{index}} <br>
+        Name: <b>{{entry.name}}, {{entry.familyname}}</b><br>
+        Lieblingsspeise: {{entry.food}}
+    </p>
+    <p> 
+        {% if not index == 0 %}
+        <button>
+            <a href="{{url_for('entry', index=index-1)}}">vorheriger Eintrag</a>
+        </button>
+        {% else %}
+
+        {% endif %}
+
+        
+        {% if index < max_index %}
+        <button>
+            <a href="{{url_for('entry', index=index+1)}}">nächster Eintrag</a>
+        </button>
+        {% else %}
+
+        {% endif %}
+    </p>
+</body>
+</html>

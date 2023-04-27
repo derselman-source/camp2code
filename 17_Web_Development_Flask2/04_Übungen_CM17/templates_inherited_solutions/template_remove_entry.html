@@ -1,0 +1,16 @@
+{% extends 'template_base.html' %}
+{% block content %}
+<h2>Eintrag löschen</h2>
+<p> 
+    Index: {{index}} <br>
+    Name: <b>{{entry.name}}, {{entry.familyname}}</b><br>
+    Lieblingsspeise: {{entry.food}}
+</p>
+<p> 
+    <form method="post">
+        <b>Soll dieser Eintrag unwiderruflich gelöscht werden?</b>
+        <button type="submit">JA</button>
+    </form>
+</p>
+<a href="{{url_for('entry', index=index)}}">zurück zum Eintrag</a>
+{% endblock %}
