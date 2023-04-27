@@ -59,6 +59,8 @@ Docker ist startklar! Auftretende Warnungen bei `docker info` können ignoriert 
 
 # Aufgabe A: Docker Container mit vorgegebener Flask App erstellen
 
+Für ein besseres Verständniss, schauen Sie sich den Ordner Beispiel an.
+
 ### Erstellen Sie einen Docker Container aus einem Python File mit folgenden Inhalten:
 
 ```python
