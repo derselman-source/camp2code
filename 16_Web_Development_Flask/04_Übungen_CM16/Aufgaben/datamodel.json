@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Hugo", 
+        "familyname": "Hase",
+        "food": "Möhrchen"
+    },
+    {
+        "name": "Karlotta", 
+        "familyname": "Krause",
+        "food": "Kartoffelsuppe"
+    },
+    {
+        "name": "Franz", 
+        "familyname": "Fleischer",
+        "food": "Salat"
+    },
+    {
+        "name": "Anna-Maria", 
+        "familyname": "Rambo",
+        "food": "Eier"
+    },
+    {
+        "name": "Jean", 
+        "familyname": "Dubios",
+        "food": "Coq au Vin"
+    }
+]

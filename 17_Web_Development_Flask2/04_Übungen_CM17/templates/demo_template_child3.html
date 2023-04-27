@@ -1,0 +1,25 @@
+{% extends "demo_template_base.html" %}
+{% block title %}Beispielseite2{% endblock %}
+{% block add_head %}
+<style>body {
+    background-color: lightblue;
+  }</style>
+{% endblock %}
+
+{% block content %}
+<h3>Example 3</h3>
+<p>This is example 3.</p>
+{% endblock %}
+
+{% block footer %}
+    {{ super() }}
+    <br>
+    Kontakt: otto.hansen@mycompany.is 
+{% endblock %}
+
+{% block comment %}
+<hr>
+<p>
+    Dieses Dokument erweitert den Footer-Block des Base-Templates, da im Child-Template ein Footer-Block vorhanden ist und super() verwendet wird.
+</p>
+{% endblock %}
