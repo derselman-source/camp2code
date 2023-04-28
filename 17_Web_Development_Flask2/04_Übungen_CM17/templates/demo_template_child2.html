@@ -1,0 +1,23 @@
+{% extends "demo_template_base.html" %}
+{% block title %}Beispielseite2{% endblock %}
+{% block add_head %}
+<style>body {
+    background-color: lightblue;
+  }</style>
+{% endblock %}
+
+{% block content %}
+<h3>Example 2</h3>
+<p>This is example 2.</p>
+{% endblock %}
+
+{% block footer %}
+      Kontakt: jona.jonsdottir@mycompany.is 
+{% endblock %}
+
+{% block comment %}
+<hr>
+<p>
+  Dieses Dokument ersetzt den Footer-Block des Base-Templates, da im Child-Template kein Footer-Block vorhanden ist. Zusätzlich wird die Hintergrundfarbe geändert, da im Child-Template ein Add-Head-Block vorhanden ist, der dieses bewirkt.
+</p>
+{% endblock %}

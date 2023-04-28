@@ -1,0 +1,15 @@
+{% extends 'template_base.html' %}
+
+{% block content %}
+    <h1>Witz</h1>
+    <p> 
+        {{joke}}
+    </p>
+    <p>
+    </p>
+{% endblock %}
+
+{% block comment %}
+        Der gezeigt Witz wurde mittels einer HTTP-Anfrage mit dem Python-Package
+         von der URL <a href="https://v2.jokeapi.dev/">https://v2.jokeapi.dev</a> abgefragt.
+{% endblock %}
