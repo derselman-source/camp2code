@@ -1,63 +1,62 @@
-# Lösung zu Aufgabe D (optional): Deployen einer App auf einer Platform as a Service (PaaS)
+# Lösung zu Aufgabe C: Docker Container aus der Dash App von Woche 17 erstellen
+
+Diese Lösung gibt die Schritte zum lösen der Aufgabe an.
+
+**1**: Passende Ordnerstruktur anlegen und notwendige Dateien vorbereiten (Python Files, templates, etc.)
+
+In der Lösung wurde ein Ordner app und files angelegt. In app befindet sich das Dockerfile und die requirements.txt Datei. In files befindet sich die app_CM17_solution_exercises_flask.py Datei und alle notwendigen weiteren.
 
 
-## In diesem Fall nicht notwendig, aber üblich
+**2.**: Dockerfile schreiben
+
+siehe Dockerfile in der Lösung.
+
+**3.**: Image erzeugen (Nicht auf duckerhub.com veröffentlichen, sondern lokal nutzen!)
+
+
+In den Ordner `app` navigieren.
+
 ```
-pip3 install virtualenv
-python3 -m venv venv_name
-source venv_name/bin/activate
-```
-Navigieren Sie zum Ordner mit den Dateien.
-
-Alle notwendigen Pakete Installieren und die Anwendung starten, ob alles richtig funktioniert.
-
-Requirements speichern in einer Datei requirements.txt:
-```
-pip3 freeze > requirements.txt
-```
-
-## **D1**: Erstellen von weiteren Dateien
-
-
-`runtime.txt` für die Python Version.
-
-Spezielles `Procfile` für das Heroku Deployment. 
-
-
-## **D2**: Loggen Sie sich in Heroku ein
-
-Wenn Sie es noch nicht getan haben, melden Sie sich bei Ihrem Heroku-Konto an und folgen Sie den Anweisungen, um einen neuen öffentlichen SSH-Schlüssel zu erstellen.
-
-```heroku login```
-
-
-## **D3**: Git-Repository lokal erstellen
-
-### Neues Repository erstellen
-
-Erstellen Sie ein neues Git-Repository
-Initialisieren Sie ein Git-Repository in einem neuen oder bestehenden Verzeichnis
-
-```cd mein-projekt/```
-
-```git init```
-
-```heroku git:remote -a heroku-app-name```
-
-### Existierendes Repository hinzufügen
-
-```heroku git:remote -a heroku-app-name```
-
-## **D4**: Heroku-Deployment: Push des Repositorys auf heroku.com
-
-Übertragen Sie Ihren Code in das Repository und stellen Sie ihn mit Git auf Heroku bereit.
-
-
-```bash
-git add .
-git commit -m "Initial commit"
-git push heroku master
+docker build -t image_d .
 ```
 
-Dadurch wird die App erstellt. Man kann nun auf die Webseite gehen und die Seite anschauen.
+Anzeigen der Images:
 
+```
+docker images
+```
+
+**4.**: Container lokal deployen
+
+```
+docker container run -it -p 8000:4444 --name container_d image_d
+```
+
+
+Bei Bedarf mit -d starten, um den Container detached laufen zu lassen.
+
+
+Läuft der Container?
+```
+docker ps
+```
+
+
+**5.**: Webseite auf einem anderen Gerät aufrufen
+
+Über die IP abrufen und anschauen.
+
+**6.**: Kopieren des Files datamodel.json aus dem Container
+
+Kopieren des Files datamodel.json in das aktuelle Verzeichnis.
+
+```
+cd ..
+docker container cp container_d:/root/datamodel.json .
+```
+
+**7.**: Docker Container beenden
+
+```
+docker container stop container_d
+```

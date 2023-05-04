@@ -1,0 +1,19 @@
+{% extends 'template_base.html' %}
+{% block content %}
+<h2>Neuer Eintrag</h2>
+<form method="post">
+    <p>
+        Vorname:
+        <input type="text" name="name">
+    </p>
+    <p>
+        Familienname:
+        <input type="text" name="familyname">
+    </p>
+    <p>
+        Lieblingsessen:
+        <input type="text" name="food">
+    </p>
+    <button type="submit">Abschicken</button>
+</form>
+{% endblock %}

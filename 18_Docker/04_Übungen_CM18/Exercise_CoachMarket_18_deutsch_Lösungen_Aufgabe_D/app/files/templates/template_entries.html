@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <title>liste of entries</title>
+</head>
+<body>
+    <p>
+        <small>
+            Dies ist eine Beispielwebseite für den Coachmarket 16 "Building Web-Applications I."
+        </small>
+    </p>
+    <p>
+        <a href="{{url_for('start')}}">Startseite</a>
+    </p>
+    <h2>Liste aller Einträge</h2>
+    <p>
+        {% for entry in entries %}
+            <li>
+                {{loop.index0+1}}. Element: <a href="{{url_for('entry', index=loop.index0)}}"> {{entry.name}}, {{entry.familyname}} </a>
+            </li>
+        {% endfor %}
+    </p>
+</body>
+</html>

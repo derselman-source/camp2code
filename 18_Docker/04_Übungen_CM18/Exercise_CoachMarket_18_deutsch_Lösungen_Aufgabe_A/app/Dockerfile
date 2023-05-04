@@ -11,7 +11,7 @@ COPY requirements.txt .
 RUN pip3 install -r requirements.txt
 
 # copy the content of the local files directory to the working directory
-COPY files ./
+COPY app.py app.py
 
 # command to run on container start
 CMD [ "python3", "app.py" ]

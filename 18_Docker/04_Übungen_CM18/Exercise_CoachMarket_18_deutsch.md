@@ -1,35 +1,38 @@
 # Übungsaufgaben
+
 # Coach Market 18 - Deployment
 
 ## Übersicht
 
-Ziel der Übungsaufgaben dieser Woche ist es, eine Dash-App zu deployen. 
+Ziel der Übungsaufgaben dieser Woche ist es, eine Dash-App zu deployen.
 
-**Hinweis**: Um Docker zu installieren, bitte den Installationsanweisungen weiter unten folgen. 
+**Hinweis**: Um Docker zu installieren, bitte den Installationsanweisungen weiter unten folgen.
 
-Wir werden die folgenden Aufgabenblöcke bearbeiten: 
+Wir werden die folgenden Aufgabenblöcke bearbeiten:
 
 **A: Docker Container mit vorgegebener Flask App erstellen**
 
-**B: Erstellen einer ausführbaren Datei**
+**B: Erstellen einer ausführbaren Datei mit PyInstaller**
 
-**C (optional): Docker Container aus der Dash App von Woche 17 erstellen**
+**C: Flask App per Gunicorn deployen**
 
-**D (optional): Deployen einer App auf einer Platform as a Service (PaaS)**
+**D (optional): Flask App per Docker und Gunicorn deployen**
 
+<!-- **E (optional): Docker Container aus der Dash App von Woche 17 erstellen** -->
 
+------------------------------------------------------------------------
 
 ## Installation von Docker auf dem Pi
 
 ### Installation:
 
-```bash
+``` bash
 curl -sSL https://get.docker.com | sh
 ```
 
 In der aktuellen Docker Version am Raspberry Pi wird eine aktuelle Version von libseccomp2 benötigt.
 
-```bash
+``` bash
 sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 04EE7237B7D453EC 648ACFD622F3D138
 echo "deb http://deb.debian.org/debian buster-backports main" | sudo tee -a /etc/apt/sources.list.d/buster-backports.list
 sudo apt update
@@ -38,80 +41,59 @@ sudo apt install -t buster-backports libseccomp2
 
 Nun den Pi neustarten.
 
-
 ### Normalen User hinzufügen, um ohne Sudo Befehle ausführen zu können
 
 Username auf dem Raspberry: "pi"
 
-```bash
+``` bash
 sudo usermod -aG docker pi
 newgrp docker
 ```
 
 ### Überprüfen:
 
-```bash
+``` bash
 docker version
 docker info
 ```
 
 Docker ist startklar! Auftretende Warnungen bei `docker info` können ignoriert werden.
 
-# Aufgabe A: Docker Container mit vorgegebener Flask App erstellen
+------------------------------------------------------------------------
 
-Für ein besseres Verständniss, schauen Sie sich den Ordner Beispiel an.
+# **A**: Docker Container mit vorgegebener Flask App erstellen
 
 ### Erstellen Sie einen Docker Container aus einem Python File mit folgenden Inhalten:
 
-```python
-from flask import Flask, url_for, request
+``` python
+from flask import Flask
 
 app = Flask(__name__)
 
 
 @app.route("/")
-def hello():
-    return f"""<h4 style='color:black'>Bitte deinen Namen eingeben:</h4>
-    <form method="POST">
-    <input name="text">
-    <input type="submit">
-    </form>
-    <a href="{url_for("about")}">about</a>
-    """
-
-
-@app.route('/', methods=['POST'])
-def my_form_post():
-    text = request.form['text']
-    processed_text = ''.join(e for e in text if e.isalnum())
-    return hello_name(processed_text)
-
-
-@app.route("/hello/<name>")
-def hello_name(name):
-    return f"Hallo {name}"
-
-
-@app.route("/about")
-def about():
-    return "<h1 style='color:blue'>About!</h1>"
+def route():
+    return "Hallo Welt!"
 
 
 if __name__ == "__main__":
-    app.run()
+    print("Anfrage erhalten!")
+    app.run(host="0.0.0.0")
+```
 
-```
-Für die Installation von Flask folgenden Befehl ausführen:
-```
+Für die Installation von Flask benötigt man folgenden Befehl:
+
+```         
 pip3 install Flask
 ```
 
-## Vorgehen auf dem Raspberry Pi
+## Vorgehen
 
-**A1**: Anpassen der Python Datei so, dass sie auch außerhalb des Raspberry Pi's abgerufen werden kann.
+Das gesammte vorgehen kann auch in der Präsentation nachvollzogen werden.
 
-**A2**: Ordnerstruktur anlegen. 
-Wechseln Sie in das Verzeichnis mit dem Befehl `cd`
+**A1**: Anpassen der Python Datei so, dass sie auch außerhalb des Raspberry Pi's abgerufen werden kann. Tipp: Gewünschten Port in der App angeben.
+
+**A2**: Ordnerstruktur anlegen. Wechseln Sie in das Verzeichnis mit dem Befehl `cd`
 
 **A3**: Dockerfile erstellen
 
@@ -121,84 +103,83 @@ Wechseln Sie in das Verzeichnis mit dem Befehl `cd`
 
 **A6**: Webseite auf einem anderen Gerät aufrufen
 
-**A7**: Kopieren des Files app.py aus dem Container
-Wechseln Sie dazu das Verzeichnis.
+**A7**: Kopieren des Files app.py aus dem Container Wechseln Sie dazu das Verzeichnis.
 
 **A8**: Docker Container stoppen
 
+------------------------------------------------------------------------
 
-
-
-# Aufgabe B: Erstellen einer ausführbaren Datei
+# **B**: Erstellen einer ausführbaren Datei mit PyInstaller
 
 Das Ziel der Aufgabe ist das Erstellen einer einzelnen ausführbaren Datei aus einer der beiden Dash Apps.
 
-Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. pyinstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
-
+Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. PyInstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
 
 Hilfreich ist unter anderem der Flag `--onefile`, damit nur eine Datei erstellt wird, die ausgeführt werden kann.
 
 Installation:
-```
+
+```         
 pip3 install pyinstaller
 ```
 
-**B1**: Erstellen Sie je nach genutzen Betriebssystem eine Executable für eine Python App. 
+**B1**: Erstellen Sie je nach genutzen Betriebssystem eine Executable für eine Python App.
 
-**B2**: Eine solche  Executable kann schließlich geteilt und auf anderen Geräten ausgeführt werden.
+**B2**: Eine solche Executable kann schließlich geteilt und auf anderen Geräten ausgeführt werden.
 
-**B3**: Was fällt an der Datei auf?
+**B3**: Warum ist die Executable größer als das Python File?
 
-# Aufgabe C (optional): Docker Container aus der Dash App von Woche 17 erstellen
+------------------------------------------------------------------------
 
-**C1**: Erstellen Sie aus der App von Woche 17 ein Container.
+# **C** Flask App per Gunicorn deployen
 
-Gehen Sie wie in Aufgabe 1 vor, nutzen Sie jedoch die App aus Woche 17.
+Für diese Aufgabe wird die Flask App aus Woche 17 benötigt. Falls die App nicht mehr vorhanden ist die Lösung aus Woche 17 nutzen.
 
-Nutzen Sie außerdem Debian als Basis (statt des einfachen Python basierten OS): https://hub.docker.com/_/debian
-Setzen Sie zudem das ARG DEBIAN_FRONTEND auf noninteractive, um etwaige Dialoge bei zusätzlichen Installationen
-zu vermeiden (https://docs.docker.com/engine/reference/builder/#arg). 
+**C1**: Flask app aus CM17 starten und mit dem in Flask integrierten Entwicklungsserver kurz testen. Beenden Sie die App wieder.
 
-Um Tesseract nutzen zu können muss das "leere" Debian OS noch einige Aktualisierungen durchlaufen und es müssen 
-einige Pakete nachinstalliert werden. 
+**C2**: Starten Sie die App mit Gunicorn. Passen Sie die Flask App nach Bedarf noch an.
 
-Verfassen Sie daher das Dockerfile so, dass folgende Anweisungen ausgeführt werden:
+Gunicorn (Abkürzung für Green Unicorn) ist ein Python WSGI (Web Server Gateway Interface) HTTP-Server, der bei der Verwaltung und Ausführung mehrerer Worker-Prozesse hilft, um eingehende Anfragen von Web-Clients zu bearbeiten. Er stellt sicher, dass die Flask-Anwendung immer läuft und mehrere Anfragen gleichzeitig bearbeiten kann.
 
-```
-RUN apt update -y
-RUN apt install apt-utils -y
-RUN apt install python3-opencv -y
-RUN apt install tesseract-ocr -y
-RUN apt install tesseract-ocr-deu -y
-RUN apt update -y
-RUN apt install -y python3-pip python-dev build-essential
-RUN apt install -y libjpeg-dev zlib1g-dev
-```
+Dokumentation für Gunicorn: https://docs.gunicorn.org/en/stable/run.html Gunicorn + Flask: https://flask.palletsprojects.com/en/2.3.x/deploying/gunicorn/
 
-# Aufgabe D (optional): Deployen einer App auf einer Platform as a Service (PaaS)
-
-Unterschied zwischen Heroku und AWS
-Heroku: Platform as a Service (PaaS), basiert auf AWS.
-AWS: Infrastructure as a Service (IaaS)
-
-Das Ziel der Aufgabe ist das Deployen der App aus Aufgabe 1 auf heroku.com mittels git-push jedoch ohne Dockerfile. Für diese Aufgabe wird ein kostenloser Heroku Account benötigt.
+Bei dieser Aufgabe muss darauf geachtet werden, dass Gunicorn nur unter Linux funktioniert. Deshalb muss hier der Raspberry Pi genutzt werden.
 
 
-**D1**: Erstellen von weiteren Dateien
+## Theorie zu Gunicorn
 
-Erstellen Sie dafür ein requirements.txt (es wird auch das Paket [gunicorn](https://gunicorn.org/) benötigt), ein `Procfile` (Textdatei ohne Endung) und eine runtime.txt Datei.
+Warum Gunicorn:
+Gunicorn wird empfohlen, da der integrierte Flask-Entwicklungsserver nicht für Produktionsumgebungen geeignet ist. Gunicorn bietet eine bessere Performance und Skalierbarkeit, da es mehrere Anfragen gleichzeitig verarbeiten kann.
 
-Inhalt von `Procfile`:
-```
-web: gunicorn app:app
-```
+Warum Nginx:
+In einfachen Anwendungen mit wenig Datenverkehr und weniger anspruchsvollen Anforderungen kann auf Nginx verzichtet werden. In solchen Fällen kann Gunicorn allein als Webserver ausreichen. Zu beachten sind jedoch mögliche Einschränkungen in der Skalierbarkeit und fehlende Zusatzfunktionen, wenn Nginx nicht verwendet wird.
 
-Das Procfile ist eine Textdatei namens `Procfile`, die sich im Stammverzeichnis der Anwendung befindet und die Prozesstypen in einer Anwendung auflistet. Diese Datei ist üblichweseise nicht notwendig, sondern wird nur für das Heroku Deployment benötigt.
+Verzicht auf Nginx:
+Der Verzicht auf Nginx kann in Betracht gezogen werden, wenn eine zusätzliche Installation vermieden werden soll. Dies kann jedoch zu Lasten der Stabilität und Sicherheit gehen.
 
-**D2**: Loggen Sie sich in Heroku ein
+------------------------------------------------------------------------
+# **D (optional)** Flask App per Docker und Gunicorn deployen
 
-**D3**: Git-Repository lokal erstellen
+Gunicorn kann unter Windows in Kombination mit Docker genutzt werden.
 
-**D4**: Heroku-Deployment: Push des Repositorys auf heroku.com
+## Vorgehen
 
-Stellen Sie Ihre Anwendung bereit und öffnen Sie die erstellte Webseite.
+**D1**: Passende Ordnerstruktur anlegen und notwendige Dateien vorbereiten (Python Files, templates, json, etc.)
+
+**D2**: Dockerfile schreiben Erstellen Sie ein Dockerfile: Erstellen Sie ein Dockerfile, um Ihre Flask-Anwendung innerhalb eines Docker-Containers zu bauen. Stellen Sie sicher, dass die erforderlichen Abhängigkeiten und Pakete installiert sind. Exponieren Sie den Port: Legen Sie in Ihrem Dockerfile den Port fest, auf dem Ihre Flask-Anwendung ausgeführt wird, indem Sie das EXPOSE-Schlüsselwort verwenden.
+
+Starten Sie den Gunicorn-Server: Starten Sie den Gunicorn-Server innerhalb des Docker-Containers, indem Sie das entsprechende CMD- oder ENTRYPOINT-Schlüsselwort im Dockerfile verwenden.
+
+**D3**: Image erzeugen (Nicht auf duckerhub.com veröffentlichen, sondern lokal nutzen!)
+
+**D4**: Container lokal deployen
+
+Starten Sie den Docker-Container: Verwenden Sie den docker run-Befehl, um den Docker-Container mit Ihrer Flask-Anwendung und dem Gunicorn-Server zu starten.
+
+**D5**: Webseite auf einem anderen Gerät aufrufen
+
+**D6**: Kopieren des Files datamodel.json aus dem Container
+
+**D7**: Docker Container stoppen
+
+`Good To Know: Wenn Ihre Flask-Anwendung sehr stark frequentiert wird, kann es sinnvoll sein, Nginx als Reverse-Proxy-Server vor dem Gunicorn-Server einzusetzen, um die Last auf mehrere Server zu verteilen und die Anwendung abzusichern. In diesem Fall müssen Sie jedoch zusätzliche Schritte unternehmen, um Nginx innerhalb des Docker-Containers auszuführen.`

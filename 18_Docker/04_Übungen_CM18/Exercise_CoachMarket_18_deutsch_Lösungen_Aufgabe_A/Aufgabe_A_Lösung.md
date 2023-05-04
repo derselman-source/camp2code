@@ -4,7 +4,7 @@ Diese Lösung gibt die Schritte zum lösen der Aufgabe A an.
 
 **A1**: Ordnerstruktur anlegen
 
-In der Lösung wurde ein Ordner app und files angelegt. In app befindet sich das Dockerfile und die requirements.txt Datei. In files befindet sich die app.py Datei.
+In der Lösung wurde ein Ordner app angelegt. In app befindet sich das Dockerfile, die requirements.txt Datei und die app.py Datei.
 
 
 **A2**: Anpassen der Python Datei so, dass sie auch außerhalb des Raspberry Pi's abgerufen werden kann.
@@ -12,7 +12,6 @@ In der Lösung wurde ein Ordner app und files angelegt. In app befindet sich das
 Es wurden noch host und port angegeben.
 ```
     app.run(host="0.0.0.0", port=5000)
-
 ```
 
 **A3**: Dockerfile erstellen
@@ -58,7 +57,7 @@ cd ..
 docker container cp myapp:/root/app.py .
 ```
 
-**A8**: Docker Container beenden
+**A8**: Docker Container stoppen
 
 ```
 docker container stop myapp
