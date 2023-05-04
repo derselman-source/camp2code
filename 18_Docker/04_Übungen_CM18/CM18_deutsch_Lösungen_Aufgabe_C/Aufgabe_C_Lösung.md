@@ -7,7 +7,7 @@ Beenden Sie die App wieder.
 
 **C2**: Starten Sie die App mit Gunicorn
 
-In der Lösung aus Woche 17 ist der Template Ordner standardmäßig auf "templates" gesetzt. Das muss angepasst werden:
+In der Beispiellösung aus Coachmarket 17 ist der Template-Ordner standardmäßig auf "templates" gesetzt. Das muss angepasst werden:
 
 ```python
 app = Flask(__name__, template_folder="templates_inherited")  # Setzen des Ordners für templates, default ist templates
@@ -29,7 +29,6 @@ Oft wird noch eine Datei namens wsgi.py als Konfiguration genutzt (in diesem Bei
 - Einfachere Verwaltung und Skalierung der Anwendung
 - Einheitlicher Einstiegspunkt für WSGI-Server
 - Empfohlen für größere oder komplexere Anwendungen
-
 
 *Unter Windows:*
 

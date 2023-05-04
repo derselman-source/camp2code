@@ -101,7 +101,6 @@ def remove_entry(index):
 # Aufgabe: Einbinden einer Web-API-Abfrage in eine App
 import requests
 
-
 @app.route("/jokes")
 def jokes():
     res = requests.get(f"https://v2.jokeapi.dev/joke/Any?blacklistFlags=religious,racist,sexist,explicit&type=single")
@@ -111,7 +110,6 @@ def jokes():
         return render_template("template_joke.html", joke=joke)
     else:
         return render_template("template_joke.html", joke="FEHLER")
-
 
 if __name__ == "__main__":
     app.template_folder = "templates_inherited"

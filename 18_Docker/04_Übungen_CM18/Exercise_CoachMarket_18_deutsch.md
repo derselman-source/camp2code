@@ -113,7 +113,9 @@ Das gesammte vorgehen kann auch in der Präsentation nachvollzogen werden.
 
 Das Ziel der Aufgabe ist das Erstellen einer einzelnen ausführbaren Datei aus einer der beiden Dash Apps.
 
-Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. PyInstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
+Hinweis: In Python gibt es verschiedene Möglichkeiten ein Executable zu erstellen. PyInstaller ist sehr üblich und lässt sich sowohl unter Windows als auch unter Linux nutzen (https://pyinstaller.org/en/stable/usage.html). 
+
+Wichtig: PyInstaller erstellt ausführbare Dateien für das Betriebssystem, auf dem Sie arbeiten. Wenn Sie also auf einem Windows-Rechner arbeiten wird eine .exe Datei erstellt. Mit PyInstaller ist es nicht möglich Betriebssystem-übergreifend ausführbare Dateien zu erstellen!
 
 Hilfreich ist unter anderem der Flag `--onefile`, damit nur eine Datei erstellt wird, die ausgeführt werden kann.
 
@@ -133,29 +135,22 @@ pip3 install pyinstaller
 
 # **C** Flask App per Gunicorn deployen
 
-Für diese Aufgabe wird die Flask App aus Woche 17 benötigt. Falls die App nicht mehr vorhanden ist die Lösung aus Woche 17 nutzen.
+In dieser Aufgabe soll Ihre Flask-Webapplikation aus dem Coachmarket 17 mittel Gunicorn verwendet werden. Alternativ können sie auch die Beispiellösung aus dem Coachmarket 17 verwenden. Gunicorn steht nur unter Linux zur Verfügung für diese Aufgabe müssen Sie daher zwingend den Raspberry Pi verwenden.
 
-**C1**: Flask app aus CM17 starten und mit dem in Flask integrierten Entwicklungsserver kurz testen. Beenden Sie die App wieder.
+**C1**: Starten Sie die App mit dem in Flask integrierten Entwicklungsserver, um sie zu testen. 
 
-**C2**: Starten Sie die App mit Gunicorn. Passen Sie die Flask App nach Bedarf noch an.
+**C2**: Starten Sie die App mit Gunicorn. Passen Sie die App nach Bedarf noch an!
 
 Gunicorn (Abkürzung für Green Unicorn) ist ein Python WSGI (Web Server Gateway Interface) HTTP-Server, der bei der Verwaltung und Ausführung mehrerer Worker-Prozesse hilft, um eingehende Anfragen von Web-Clients zu bearbeiten. Er stellt sicher, dass die Flask-Anwendung immer läuft und mehrere Anfragen gleichzeitig bearbeiten kann.
 
 Dokumentation für Gunicorn: https://docs.gunicorn.org/en/stable/run.html Gunicorn + Flask: https://flask.palletsprojects.com/en/2.3.x/deploying/gunicorn/
 
-Bei dieser Aufgabe muss darauf geachtet werden, dass Gunicorn nur unter Linux funktioniert. Deshalb muss hier der Raspberry Pi genutzt werden.
 
 
-## Theorie zu Gunicorn
+## Einige Informationen zu Gunicorn
 
-Warum Gunicorn:
+Warum Gunicorn? 
 Gunicorn wird empfohlen, da der integrierte Flask-Entwicklungsserver nicht für Produktionsumgebungen geeignet ist. Gunicorn bietet eine bessere Performance und Skalierbarkeit, da es mehrere Anfragen gleichzeitig verarbeiten kann.
-
-Warum Nginx:
-In einfachen Anwendungen mit wenig Datenverkehr und weniger anspruchsvollen Anforderungen kann auf Nginx verzichtet werden. In solchen Fällen kann Gunicorn allein als Webserver ausreichen. Zu beachten sind jedoch mögliche Einschränkungen in der Skalierbarkeit und fehlende Zusatzfunktionen, wenn Nginx nicht verwendet wird.
-
-Verzicht auf Nginx:
-Der Verzicht auf Nginx kann in Betracht gezogen werden, wenn eine zusätzliche Installation vermieden werden soll. Dies kann jedoch zu Lasten der Stabilität und Sicherheit gehen.
 
 ------------------------------------------------------------------------
 # **D (optional)** Flask App per Docker und Gunicorn deployen
