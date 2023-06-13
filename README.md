@@ -3,16 +3,16 @@
 ## Projekt Phase 1
 
 ### Inhalt:
-- Agende Projektphase 1
-- Anleitung Projektphase 1
-- Lastenheft
-- Einführung Git/GitHub
-- software: 
-    - basisklassen.py
-    - config.json
-    - start_after_boot.py
-    - greet.py
-- dash: 
+- Agende Projektphase 1 (Slides für einführenden Überblick)
+- Anleitung Projektphase 1 (Anleitung für Inbetriebnahme des Autos, Installation von Software, Einrichten einer Arbeitsumgebung)
+- Lastenheft (Beschreibung der Projektaufgabe)
+- Einführung Git/GitHub (optinale Einführung für die Verwendung von Git mit einem zentralen Github-Repository)
+- Ordner: software 
+    - basisklassen.py (Die Basisklassen erlauben die Ansteuerung einzelnen Fahrzeugkomponenten.)
+    - config.json (Konfigurationsfile)
+    - start_after_boot.py (Beispielfile für den automatischen Start eines Program nach dem Booten des RPi (Siehe Anleitung))
+    - greet.py (Beispielfile für ein Prgramm, welche das Auto kurz mit den Rädern wackeln lässt. (Siehe Anleitung))
+- Ordner: dash 
     - Slides_Dash.pdf
     - dash_example_1_html.compoents.py
     - dash_example_2_dcc_plotly.py
