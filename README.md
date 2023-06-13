@@ -11,9 +11,9 @@
     - basisklassen.py (Die Basisklassen erlauben die Ansteuerung einzelnen Fahrzeugkomponenten.)
     - config.json (Konfigurationsfile)
     - start_after_boot.py (Beispielfile für den automatischen Start eines Program nach dem Booten des RPi (Siehe Anleitung))
-    - greet.py (Beispielfile für ein Prgramm, welche das Auto kurz mit den Rädern wackeln lässt. (Siehe Anleitung))
+    - greet.py (Beispielfile für ein Programm, welche das Auto kurz mit den Rädern wackeln lässt. (Siehe Anleitung))
 - Ordner: dash 
-    - Slides_Dash.pdf
+    - Slides_Dash.pdf (Slides für die Einführung in Dash.)
     - dash_example_1_html.compoents.py
     - dash_example_2_dcc_plotly.py
     - dash_example_3_dcc_with_callbacks.py
