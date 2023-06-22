@@ -18,5 +18,6 @@
     - dash_example_2_dcc_plotly.py
     - dash_example_3_dcc_with_callbacks.py
     - dash_example_4_dbc_with_callbacks.py
+- Ordner: additional_material (Zusatzmaterial für Wiederholungen/Erklärungen etc.)
 
 
