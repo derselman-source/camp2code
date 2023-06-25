@@ -7,7 +7,7 @@ app = Dash()
 #Layoutbeschreibung mit Id's und Dropout-Element
 app.layout = html.Div(
     children=[
-        html.H3(id='H2',children='Aktienkurse'),
+        html.H3(id='title',children='Aktienkurse'),
         dcc.Dropdown(id='dropdown',
                      options=[
                          {'label': 'Google', 'value': 'GOOG'},

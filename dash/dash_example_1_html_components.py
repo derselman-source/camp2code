@@ -16,4 +16,5 @@ app.layout = html.Div(
 
 # Starten der Dash-App
 if __name__ == '__main__':
+    print('**')
     app.run_server(debug=True) # Startet Server im Debug-Modus
