@@ -3,6 +3,9 @@ Trainermaterial/gitignore/
 Trainermaterial/images/
 Trainermaterial/models/
 
+# ?
+.hypothesis/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
