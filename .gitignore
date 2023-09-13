@@ -1,5 +1,7 @@
 # images for training
+Trainermaterial/gitignore/
 Trainermaterial/images/
+Trainermaterial/models/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
