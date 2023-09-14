@@ -1,14 +1,6 @@
-# coding=utf-8
-#!/usr/bin/env python
-'''
-    Information: Module mit Basisklasse für Camera für Projekt RPiCar
-    File name: basisklassen_cam.py
-    Author: Robert Heise (FIDA)
-    Date created: 11/10/2021
-    Date last modified: 20/06/2022
-    Python Version: 3.9
-    Usage: Basisklassen U4I/FIDA "Autonomens Fahren" mit Sunfounder PiCar-S Projektphase 2
-'''
+"""
+Alternative Klasse für die Kamera für die Verwendung auf RPIOS Bullseye 
+"""
 
 
 #import click
