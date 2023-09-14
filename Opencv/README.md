@@ -1,0 +1,1 @@
+# Example of useful functions on OpenCV

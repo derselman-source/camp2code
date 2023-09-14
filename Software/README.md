@@ -1,4 +1,4 @@
-# Remarks
+# Software
 
 ## basecar.py
 
@@ -6,7 +6,7 @@ Contains class BaseCar, which can be used as an alternative to the own developme
 
 ## basisklassen.py
 
-Contains several classes used in BaseCar (also see projectphase 1).
+Contains several classes used in BaseCar (also see project phase 1).
 
 ## basisklassen_cam.py
 

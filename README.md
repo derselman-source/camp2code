@@ -1,3 +1,3 @@
-# DataScience - VW Audi Camp2Code - Project Phase II
+# Camp2Code - Project Phase II
 
-Repo for the material release of the Projectphase II
+Branch for the material used in Projectphase II
