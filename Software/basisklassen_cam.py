@@ -36,11 +36,11 @@ class Camera(object):
         check bool: Rückgabe von True wenn Kamera erreichbar
         
     """
-    def __init__(self,devicenumber : int = 0, buffersize : int = 1, skip_frame : int = 2, 
+    def __init__(self,devicenumber : int = 0, buffersize : int = 1, skip_frame : int = 0, 
                  height : int = None, width : int = None,flip : bool = True, colorspace : str = None) -> None:
         self.__skip_frame = skip_frame
         self.__devicenumber = devicenumber
-        self.__VideoCapture = cv2.VideoCapture(devicenumber) # wrong devidenumber -> Warning: can't open camera by index
+        self.__VideoCapture = cv2.VideoCapture(self.__devicenumber) # wrong devidenumber -> Warning: can't open camera by index
         self.__imgsize = (int(self.__VideoCapture.get(cv2.CAP_PROP_FRAME_WIDTH)),int(self.__VideoCapture.get(cv2.CAP_PROP_FRAME_HEIGHT)))
         if width:
             self.__VideoCapture.set(cv2.CAP_PROP_FRAME_WIDTH, width)
@@ -60,7 +60,7 @@ class Camera(object):
     
     def get_frame(self) -> np.array:
         """
-        Reads frame from camera, applies tranformations to it and returns die resulting frame
+        Reads frame from camera, applies transformations to it and returns die resulting frame
         """
         if self.__skip_frame:
             for i in range(int(self.__skip_frame)):
