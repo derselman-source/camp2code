@@ -32,6 +32,11 @@ class Camera(object):
             width (int, optional): height. Defaults to None -> width defaults to camera
             flip (bool, optional): mirrow image on the horizonal axis. Defaults to True.
             colorspace (str, optional): 'bgr', 'rgb', 'gray' Defaults to 'bgr'.
+            
+        Note:
+            Note: Some camera do not support a free choice of height and width. 
+            When trying to set width or height, they default to supported formats. 
+            This does not concern the camera used on the RPi! 
         """
         self.__devicenumber = devicenumber
         self.__VideoCapture = cv2.VideoCapture(self.__devicenumber)
