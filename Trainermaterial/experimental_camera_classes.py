@@ -24,7 +24,8 @@ class MyCam(Camera):
             'Black/White': self.get_bw,
             'Switch Red Blue' : self.get_srb
         }
-        self.frames = {}    
+        self.add_transformer
+        self.frames = {}
 
     def select_transformer(self, name):
         if name in self.transformers.keys():
@@ -34,6 +35,9 @@ class MyCam(Camera):
 
     def get_available_transformer(self):
         return list(self.transformers.keys())
+    
+    def add_transformer(self,name, transformer):
+        self.transformers.update({name: transformer})
 
     def get_frame(self):
         frame = super().get_frame()
@@ -52,13 +56,13 @@ class MyCam(Camera):
         return cv2.Canny(frame, 100, 150)
 
     @staticmethod
-    def get_srb(frame):
+    def get_bw(frame):
         return cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
 
     @staticmethod
-    def get_bw(frame):
+    def get_srb(frame):
         return cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-    
+
 
 class MyCam2(Camera):
 
@@ -66,17 +70,18 @@ class MyCam2(Camera):
         super().__init__(*args, **kwargs)
         self.transformers = {'Original': self.__original}
         self.select_transformer('Original')
-        
+
     def get_available_transformer(self):
         return list(self.transformers.keys())
-    
+
     @staticmethod
     def __original(frame):
         return frame
 
-    def register_transformator(self, identifier : str):
+    def register_transformer(self, identifier : str):
         def register(func):
-            self.transformers[identifier]=func
+            self.transformers[identifier] = func
+            return func
         return register
 
     def get_frame(self):

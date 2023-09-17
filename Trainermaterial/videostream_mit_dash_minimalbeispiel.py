@@ -45,7 +45,7 @@ def video_feed():
 
 # Layout der App
 app.layout = html.Div(children=[
-    dbc.Row([html.H1("Minimalbeispiel für Videostreams mit Dash", style={"textAlign": "center"})]),
+    dbc.Row([html.H1("Simple example videostreams with Flask and Dash", style={"textAlign": "center"})]),
     dbc.Row([
         # Einbinden eines Bildes, welches auf den Videofeed verweist.
         # Entsprechend wird das Bild kontinuierlich aktualisiert.

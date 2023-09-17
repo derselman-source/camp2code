@@ -71,18 +71,19 @@ class Camera(object):
         """
         if not self.__VideoCapture.isOpened():
             raise Exception("Could not open video device")
-        if self.__skip_frame:
-            for i in range(int(self.__skip_frame)):
-                _, frame = self.__VideoCapture.read()
-        _, frame = self.__VideoCapture.read()
-        if self.__flip:
-            frame = cv2.flip(frame, -1)
-        if self.__colorspace == 'rgb':
-            frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        elif self.__colorspace == 'gray':
-            frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
         else:
-            pass
+            if self.__skip_frame:
+                for i in range(int(self.__skip_frame)):
+                    _, frame = self.__VideoCapture.read()
+            _, frame = self.__VideoCapture.read()
+            if self.__flip:
+                frame = cv2.flip(frame, -1)
+            if self.__colorspace == 'rgb':
+                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            elif self.__colorspace == 'gray':
+                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+            else:
+                pass
         return frame
 
     def check(self) -> bool:
