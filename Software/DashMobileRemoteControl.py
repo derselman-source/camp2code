@@ -6,6 +6,7 @@
 # Dash 2.4.1
 
 import os.path
+import os
 import json
 import uuid
 import dash
@@ -39,6 +40,9 @@ cam.runName = 'DMRC'                # Part of string representing the name of th
 cam.runID = str(uuid.uuid4())[:8]   # Part of string representing the name of the saved images
 cam.imageNumber = 0                 # Part of string representing the name of the saved images
 cam.imageFolder = './images/'
+if not os.path.isdir(cam.imageFolder):
+    os.mkdir(cam.imageFolder)
+    print("create",imageFolder)
 cam.recordSpeed = 20                  # min speed necessary to record images
 cam.k = 5                           # represent frequency of images recording: 1 out of k
 
@@ -417,7 +421,7 @@ def generate_camera_image(cam):
             currentTime = datetime.now().strftime("%Y%m%d_%H-%M-%S")
             
             status = car.get_status()
-            filename = 'IMG_{}_{}_{}_{:04d}_S{}_A{}.jpg'.format(cam.runName,cam.runID,currentTime,cam.imageNumber,status['speed'],status['angle'])
+            filename = 'IMG_{}_{}_{}_{:04d}_S{:03d}_A{:03d}.jpg'.format(cam.runName,cam.runID,currentTime,cam.imageNumber,status['speed'],status['angle'])
             imwrite(cam.imageFolder+filename,frame)
             print('RECORD:',cam.imageNumber,filename)
             text = 'RECORDING {}'.format(cam.imageNumber)
@@ -441,17 +445,22 @@ def video_feed():
                     mimetype='multipart/x-mixed-replace; boundary=frame')
         
 if __name__ == '__main__':
+    try:
+        import logging
+        # no more messages
+        log = logging.getLogger('werkzeug')
+        log.setLevel(logging.ERROR)
 
-    import logging
-    # no more messages
-    log = logging.getLogger('werkzeug')
-    log.setLevel(logging.ERROR)
-    
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    s.connect(("8.8.8.8", 80))
-    ipaddress = s.getsockname()[0]
-    print('ip-Address:',ipaddress)
-    s.close()
-    app.run_server(host=ipaddress, 
-                    port=8050, 
-                    debug=False)
+        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        s.connect(("8.8.8.8", 80))
+        ipaddress = s.getsockname()[0]
+        print('ip-Address:',ipaddress)
+        s.close()
+        app.run_server(host=ipaddress, 
+                        port=8050, 
+                        debug=False)
+    except Exception as e:
+        print(e)
+        car.stop()
+    finally:
+        car.stop()

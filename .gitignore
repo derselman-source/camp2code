@@ -2,6 +2,8 @@
 Trainermaterial/gitignore/
 Trainermaterial/images/
 Trainermaterial/models/
+Software/images/
+Software/config.json
 
 # ?
 .hypothesis/

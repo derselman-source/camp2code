@@ -61,7 +61,7 @@ def save_image(image_id, run_id, frame):
     """
     current_time = datetime.now().strftime("%Y%m%d_%H-%M-%S")
     path = './images/'
-    filename = 'IMG_{}_{}_{}_{:04d}_S{}_A{}.jpg'.format('DRC',run_id,current_time,image_id,car.speed,car.steering_angle)
+    filename = 'IMG_{}_{}_{}_{:04d}_S{:03d}_A{:03d}.jpg'.format('DRC',run_id,current_time,image_id,car.speed,car.steering_angle)
     imwrite(path + filename, frame)
     print(filename)
 
@@ -133,7 +133,7 @@ app.layout = html.Div(children=[
     dcc.Store(id='intermediate-value-return-angle'),
     html.Div([
         html.H2("Kamera Feed"),
-        html.Img(src="/video_feed")
+        html.Img(src="/video_feed",style={'width': '30%', "border": "2px black solid"})
     ])
 ]
 )

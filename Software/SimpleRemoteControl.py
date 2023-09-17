@@ -39,6 +39,8 @@ cam = Camera(**config_cam)
 endThreatFlag = False
 fileFolder = os.path.dirname(os.path.realpath(__file__))
 imageFolder=fileFolder+'/images/'
+if not os.path.isdir(imageFolder):
+    os.mkdir(imageFolder)
 print(os.getcwd())
 runID = str(uuid.uuid4())[:8]
 runName = 'SRC'
@@ -61,13 +63,14 @@ def threadFunc():
     global imageCounter
     print(' - thread started',endThreatFlag,runID)
     while not endThreatFlag: #can be chane outside the function in order to break the loop and end Func:threadFunc
-        speed = car.speed
+        speed = int(car.speed)
         if takeImagesWhileDriving and speed >= speedToSave:
-            angle = car.steering_angle
+            angle = int(car.steering_angle)
+            print(angle,str(angle))
             frame = cam.get_frame()
             currentTime = datetime.now().strftime("%Y%m%d_%H-%M-%S")
             imageCounter += 1
-            filename = 'IMG_{}_{}_{}_{:04d}_S{}_A{}.jpg'.format(runName,runID,currentTime,imageCounter,speed,angle)
+            filename = 'IMG_{}_{}_{}_{:04d}_S{:03d}_A{:03d}.jpg'.format(runName,runID,currentTime,imageCounter,speed,angle)
             imwrite(imageFolder+filename,frame)
             print(imageFolder+filename)
         sleep(sleepTime)
@@ -87,80 +90,83 @@ print(' - sleepTime:',sleepTime)
 # Function can access all variables defined outside the function
 # Var:takeImageWhileDriving is defined as global in order to interrupt the saving of images in Func:threadFunc
 def runSRC():
-    global takeImagesWhileDriving
-    filedescriptors = termios.tcgetattr(sys.stdin)
-    tty.setcbreak(sys.stdin)
-    paused = False
-    infoStr = 'Ready'
-    status = car.get_status()
-    takeImagesWhileDrivingStr = 'inaktiv'
-    message = 'Status:{} Info:{} ThreadCam:{}-{}'.format(status,infoStr,takeImagesWhileDrivingStr,imageCounter)
-    print(message)
-    while True:
-        x=sys.stdin.read(1)[0]
-        if x == '\x1b':
-            x=sys.stdin.read(1)[0]
-            if x =='[':
-                x=sys.stdin.read(1)[0]
-                x = code2[x]
-
+    try:
+        global takeImagesWhileDriving
+        filedescriptors = termios.tcgetattr(sys.stdin)
+        tty.setcbreak(sys.stdin)
+        paused = False
+        infoStr = 'Ready'
         status = car.get_status()
-        if x == "q":
-            print()
-            car.stop()
+        takeImagesWhileDrivingStr = 'inaktiv'
+        message = 'Status:{} Info:{} ThreadCam:{}-{}'.format(status,infoStr,takeImagesWhileDrivingStr,imageCounter)
+        print(message)
+        while True:
+            x=sys.stdin.read(1)[0]
+            if x == '\x1b':
+                x=sys.stdin.read(1)[0]
+                if x =='[':
+                    x=sys.stdin.read(1)[0]
+                    x = code2[x]
 
-            break
-        elif x == 'a':
-            car.steering_angle = status['angle'] - angleStep
-        elif x == 'd':
-            car.steering_angle = status['angle'] + angleStep
-        elif x == 'w':
-            paused = False
-            infoStr = 'Ready'
-            if status['speed'] == 0: # change direction
-                car.drive(1,1)
-            else:
-                if status['direction'] == 1:
-                    car.speed = status['speed'] + speedStep
-                else:
-                    car.speed = status['speed'] - speedStep
-        elif x == 's':
-            paused = False
-            infoStr = 'Bereit'
-            if status['speed'] == 0: # change direction
-                car.drive(1,-1)
-            else:
-                if status['direction'] == 1:
-                    car.speed = status['speed'] - speedStep
-                else:
-                    car.speed = status['speed'] + speedStep
-        elif x == ' ':
-            if paused: 
-                car.speed = lastSpeed
+            status = car.get_status()
+            if x == "q":
+                print()
+                car.stop()
+
+                break
+            elif x == 'a':
+                car.steering_angle = status['angle'] - angleStep
+            elif x == 'd':
+                car.steering_angle = status['angle'] + angleStep
+            elif x == 'w':
                 paused = False
                 infoStr = 'Ready'
-            else:
-                paused = True
-                lastSpeed = status['speed']
+                if status['speed'] == 0: # change direction
+                    car.drive(1,1)
+                else:
+                    if status['direction'] == 1:
+                        car.speed = status['speed'] + speedStep
+                    else:
+                        car.speed = status['speed'] - speedStep
+            elif x == 's':
+                paused = False
+                infoStr = 'Bereit'
+                if status['speed'] == 0: # change direction
+                    car.drive(1,-1)
+                else:
+                    if status['direction'] == 1:
+                        car.speed = status['speed'] - speedStep
+                    else:
+                        car.speed = status['speed'] + speedStep
+            elif x == ' ':
+                if paused: 
+                    car.speed = lastSpeed
+                    paused = False
+                    infoStr = 'Ready'
+                else:
+                    paused = True
+                    lastSpeed = status['speed']
+                    car.speed = 0
+                    infoStr = 'Paused. SPACE/w/s to continue.'
+            elif x == 'e':
                 car.speed = 0
-                infoStr = 'Paused. SPACE/w/s to continue.'
-        elif x == 'e':
-            car.speed = 0
-            infoStr = 'Stopped.'
-            print(car.get_status())
-        elif x == 'x':
-            takeImagesWhileDriving = True
-            takeImagesWhileDrivingStr = 'enabled'
-        elif x == 'y':
-            takeImagesWhileDriving = False
-            takeImagesWhileDrivingStr = 'disabled'
-        else:
-            pass
+                infoStr = 'Stopped.'
+                print(car.get_status())
+            elif x == 'x':
+                takeImagesWhileDriving = True
+                takeImagesWhileDrivingStr = 'enabled'
+            elif x == 'y':
+                takeImagesWhileDriving = False
+                takeImagesWhileDrivingStr = 'disabled'
+            else:
+                pass
 
-        print(len(message)*' ',end='\r')
-        status = car.get_status()
-        message = 'Status:{} Info:{} ThreadCam:{}-{}'.format(status,infoStr,takeImagesWhileDrivingStr,imageCounter)
-        print(message,end='\r')
+            print(len(message)*' ',end='\r')
+            status = car.get_status()
+            message = 'Status:{} Info:{} ThreadCam:{}-{}'.format(status,infoStr,takeImagesWhileDrivingStr,imageCounter)
+            print(message,end='\r')
+    except:
+        car.stop()
     termios.tcsetattr(sys.stdin, termios.TCSADRAIN, filedescriptors)
     
 takeImagesWhileDriving = False
