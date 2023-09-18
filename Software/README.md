@@ -30,25 +30,27 @@ A collection of there different remote controls, which allow to record image whi
 
 ### SimpleRemoteControl.py
 
-A simple remote control for BaseCar. It makes use of sys.stdin to steer the car. The car is controlled by the keyboard. __A wifi connection is not required.__ Furthermore, it allows to record images as JPG while driving and includes the steering as well as the speed as a part of the name of the JPG-file.
+A simple remote control for BaseCar. It makes use of sys.stdin to steer the car. The car is controlled by the __keyboard__. A __WiFi-connection is not required.__ Furthermore, it allows to record images as JPG while driving and includes the steering as well as the speed as a part of the name of the JPG-file.
 
 ### DashRemoteControl.py
 
 A remote control realized as a web-application __using a WiFi-connection__. 
 An Dash-App is running on the RPi as a server. 
-It allows to control the car by the frontend of the application using a brower of any other computer in the same WiFi-network. The url of the application is shown in the terminal.
-The car is controlled by the keyboard. 
+It allows to control the car by the frontend of the application using a brower of any other computer in the same WiFi-network. 
+The car is controlled by the __keyboard__. 
+The url of the application is shown in the terminal.
 The app allows to record images as JPG while driving and includes the steering as well as the speed as a part of the name of the JPG-file.
 
 Additional Python packages required on the RPi:
 - `pip3 install dash-extensions==0.0.70`
 
-### DashmobileRemoteControl.py
+### DashMobileRemoteControl.py
 
 A remote control realized as a web-application __using a WiFi-connection__. 
-An Dash-app is running on the RPi as a server. It allows to control the car by the frontend of the application using a brower of any other computer in the same WiFi-network. 
-However, it is meant to be used by a __mobil phone__ providing a touch-screen. 
+An Dash-App is running on the RPi as a server. It allows to control the car by the frontend of the application using a brower of any other computer in the same WiFi-network. 
 The car is controlled by serveral buttons on the screen. The key controller is a joystick. 
+However, it is meant to be used by a __mobil phone__ providing a __touch-screen__. 
+The mobile phone needs access to the WiFi used.
 The app allows to record images as JPG while driving and includes the steering as well as the speed as a part of the name of the JPG-file.
 
 Additional Python packages required on the RPi:
