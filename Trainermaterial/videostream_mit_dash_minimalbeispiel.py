@@ -23,7 +23,7 @@ server = Flask(__name__)
 # Erzeugen des Dash-Objektes unter Verwendung des Flask-Servers
 app = Dash(__name__, server=server)
 
-my_camera = Camera(flip=False)
+my_camera = Camera(flip=False, height=480, width=640)
 
 # Folgender Generator gibt beim Aufruf den Byte des Bildes in JPG zurück
 # Es wird die Klasse Camera aus basisklassen_cam.py verwendet.

@@ -27,11 +27,11 @@ from experimental_camera_classes import MyCam, MyCam2
 
 # MyCam
 # stellt bereit Transformer bereit
-my_camera = MyCam(flip=False)
+my_camera = MyCam(flip=False, height=480, width=640)
 
 # MyCam2
 # Transformer müssen angelegt werden.
-my_camera2 = MyCam2(flip=False)
+my_camera2 = MyCam2(flip=False, height=480, width=640)
 
 
 @my_camera2.register_transformer("black_white")
@@ -91,62 +91,76 @@ def video_feed():
 
 # Layout
 # Das Layout enthält ein Dropdownmenu, welches zur Auswahl des Transformers dient.
-headline = [
-    dbc.Row(
-        [
-            html.H1(
-                "Example videostream with Dash and Flask", style={"textAlign": "left"}
-            )
-        ]
-    )
-]
+headline = html.H1(
+    "Example videostream with Dash and Flask", style={"textAlign": "left"}
+)
 
-right_column = html.Div(
+column_A = html.Div(
+    [
+        "Some text."
+    ]
+)
+
+
+column_videostream = html.Div(
     [
         html.Img(
             src="/video_feed",
-            style={"width": "70%", "border": "2px black solid", "padding-left": "10%"},
+            style={"width": "100%", "border": "2px black solid", "padding-left": "0%"},
         )
     ]
 )
 
-left_column = html.Div(
-    dcc.Dropdown(
-        list_of_transformers,
-        list_of_transformers[0],
-        clearable=False,
-        id="dropdown",
-        style={"width": "90%", "border": "1px gray solid", "padding-left": "10%"},
-    )
+column_B = html.Div(
+    [
+        html.H5("Select camera output"),
+        dcc.Dropdown(
+            list_of_transformers,
+            list_of_transformers[0],
+            clearable=False,
+            id="dropdown",
+            style={"width": "100%", "border": "1px gray solid"},
+        ),
+    ]
 )
+
+footer = html.P(f"Example class: {my_camera.__class__} with {my_camera.get_size()}")
 
 app.layout = html.Div(
     [
-        dbc.Row(headline),
+        dbc.Row(headline, style={"width": "100%", "border": "1px gray dotted"}),
         dbc.Row(
             [
                 dbc.Col(
-                    left_column,
+                    column_A,
                     width=3,
-                    style={"width": "30%", "border": "1px gray dotted"},
+                    style={"border": "1px gray dotted"},
                 ),
                 dbc.Col(
-                    right_column,
-                    width=9,
-                    style={"width": "70%", "border": "1px gray dotted"},
+                    column_videostream,
+                    width=6,
+                    style={"border": "1px gray dotted"},
                 ),
-            ]
+                dbc.Col(
+                    column_B,
+                    width=3,
+                    style={"border": "1px gray dotted"},  # "column-width": "20%",
+                ),
+            ],
+            style={"width": "100%", "border": "1px green dotted"},
         ),
-        dbc.Row(f"Example class: {my_camera.__class__}"),
+        dbc.Row(footer, style={"width": "100%", "border": "1px gray dotted"}),
         html.P(
             id="placeholder"
         ),  # Ein leeres Element im Layout für Output des Callbacks siehe unten -> TODO
     ],
     style={
-        "padding-left": "10%",
-        "padding-right": "10%",
+        "padding-left": "5%",
+        "padding-right": "5%",
         "padding-top": "1%",
-        "padding-bottom": "50%",
+        "padding-bottom": "1%",
+        "border": "1px blue solid",
+        "width": "100%",
     },
 )
 
