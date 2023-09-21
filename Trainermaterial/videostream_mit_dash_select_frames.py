@@ -1,6 +1,7 @@
 from dash import Dash, html, dcc, Input, Output, callback
 import dash_bootstrap_components as dbc
 from flask import Flask, Response
+import socket
 
 import plotly.express as px
 import cv2
@@ -105,7 +106,18 @@ def select_transformation(value):
     my_camera.select_transformer(value)
     return ''
 
+def get_ip():
+    """finds the ip-address of this device
+
+    Returns:
+        str: ip-address
+    """
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.connect(("8.8.8.8", 80))
+    ipaddress = s.getsockname()[0]
+    s.close()
+    return ipaddress
 
 if __name__ == "__main__":
     # IP-Adresse eventuell anpassen.
-    app.run_server(host="0.0.0.0", debug=True, port=8080)
+    app.run_server(host=get_ip(), debug=False, port=8080)

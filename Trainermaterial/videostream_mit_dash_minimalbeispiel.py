@@ -2,6 +2,7 @@ from flask import Flask, Response
 from dash import Dash, html
 import dash_bootstrap_components as dbc
 import cv2
+import socket
 
 # Finding the path of basisklassen_cam.py in repo camp2code
 import os
@@ -53,5 +54,19 @@ app.layout = html.Div(children=[
     ], style={'textAlign': 'center'}),
 ])
 
+def get_ip():
+    """finds the ip-address of this device
+
+    Returns:
+        str: ip-address
+    """
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    s.connect(("8.8.8.8", 80))
+    ipaddress = s.getsockname()[0]
+    s.close()
+    return ipaddress
+
 if __name__ == "__main__":
-    app.run_server(host="0.0.0.0", debug=True, port=8080)
+    
+    ipaddress = get_ip()
+    app.run_server(host=ipaddress, debug=True, port=8080)
