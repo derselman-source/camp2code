@@ -8,8 +8,11 @@ import socket
 import os
 import pathlib
 import sys
+
 path_to_this_file = os.path.realpath(__file__)
-path_to_modules = pathlib.Path(path_to_this_file).resolve().parents[1].joinpath('Software')
+path_to_modules = (
+    pathlib.Path(path_to_this_file).resolve().parents[1].joinpath("Software")
+)
 sys.path.append(str(path_to_modules))
 print("_Choosen path to basisklassen_cam.py", path_to_modules)
 
@@ -36,23 +39,43 @@ def generate_camera_image(camera):
         _, x = cv2.imencode(".jpeg", frame)
         x_bytes = x.tobytes()
 
-        yield (b'--frame\r\n' + b'Content-Type: image/jpeg\r\n\r\n' + x_bytes + b'\r\n\r\n')
+        yield (
+            b"--frame\r\n" + b"Content-Type: image/jpeg\r\n\r\n" + x_bytes + b"\r\n\r\n"
+        )
+
 
 # Anlegen eines Endpunkte für einen Videostream /video_feed
 # Dieser Endpunkt ist in der App ebenfalls erreichbar.
 @server.route("/video_feed")
 def video_feed():
-    return Response(generate_camera_image(my_camera), mimetype='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_camera_image(my_camera),
+        mimetype="multipart/x-mixed-replace; boundary=frame",
+    )
+
 
 # Layout der App
-app.layout = html.Div(children=[
-    dbc.Row([html.H1("Simple example videostreams with Flask and Dash", style={"textAlign": "center"})]),
-    dbc.Row([
-        # Einbinden eines Bildes, welches auf den Videofeed verweist.
-        # Entsprechend wird das Bild kontinuierlich aktualisiert.
-        html.Div([html.Img(src="/video_feed")])
-    ], style={'textAlign': 'center'}),
-])
+app.layout = html.Div(
+    children=[
+        dbc.Row(
+            [
+                html.H1(
+                    "Simple example videostreams with Flask and Dash",
+                    style={"textAlign": "center"},
+                )
+            ]
+        ),
+        dbc.Row(
+            [
+                # Einbinden eines Bildes, welches auf den Videofeed verweist.
+                # Entsprechend wird das Bild kontinuierlich aktualisiert.
+                html.Div([html.Img(src="/video_feed")])
+            ],
+            style={"textAlign": "center"},
+        ),
+    ]
+)
+
 
 def get_ip():
     """finds the ip-address of this device
@@ -66,7 +89,8 @@ def get_ip():
     s.close()
     return ipaddress
 
+
 if __name__ == "__main__":
-    
+
     ipaddress = get_ip()
     app.run_server(host=ipaddress, debug=True, port=8080)

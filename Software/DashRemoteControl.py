@@ -14,15 +14,15 @@ from dash import callback_context
 from dash_extensions import Keyboard
 from flask import Flask, Response, request
 import socket
-from cv2 import imencode,imwrite
+from cv2 import imencode, imwrite
 from datetime import datetime
 from basisklassen_cam import Camera
 from basecar import BaseCar
 
 
-
 car = BaseCar()
 take_image = False
+
 
 def generate_camera_image(camera_class):
     """Generator for the images from the camera for the live view in dash
@@ -39,16 +39,16 @@ def generate_camera_image(camera_class):
         os.makedirs(os.path.join(os.getcwd(), "images"))
     while True:
         frame = camera_class.get_frame()
-        
-        _,x = imencode('.jpeg', frame)
+
+        _, x = imencode(".jpeg", frame)
         jpeg = x.tobytes()
 
         if car.speed > 0 and take_image:
             save_image(image_id, run_id, frame)
             image_id = image_id + 1
 
-        yield (b'--frame\r\n'
-               b'Content-Type: image/jpeg\r\n\r\n' + jpeg + b'\r\n\r\n')
+        yield (b"--frame\r\n" b"Content-Type: image/jpeg\r\n\r\n" + jpeg + b"\r\n\r\n")
+
 
 def save_image(image_id, run_id, frame):
     """Save an image from the camera
@@ -60,13 +60,17 @@ def save_image(image_id, run_id, frame):
         frame: Frame from the camera
     """
     current_time = datetime.now().strftime("%Y%m%d_%H-%M-%S")
-    path = './images/'
-    filename = 'IMG_{}_{}_{}_{:04d}_S{:03d}_A{:03d}.jpg'.format('DRC',run_id,current_time,image_id,car.speed,car.steering_angle)
+    path = "./images/"
+    filename = "IMG_{}_{}_{}_{:04d}_S{:03d}_A{:03d}.jpg".format(
+        "DRC", run_id, current_time, image_id, car.speed, car.steering_angle
+    )
     imwrite(path + filename, frame)
     print(filename)
 
+
 server = Flask(__name__)
 app = dash.Dash(__name__, server=server)
+
 
 def shutdown_server():
     """Will shut down the server when the function is called
@@ -74,77 +78,178 @@ def shutdown_server():
     Raises:
         RuntimeError: If the server runtime is not corret
     """
-    func = request.environ.get('werkzeug.server.shutdown')
+    func = request.environ.get("werkzeug.server.shutdown")
     if func is None:
-        raise RuntimeError('Not running with the Werkzeug Server')
+        raise RuntimeError("Not running with the Werkzeug Server")
     func()
 
-@server.route('/video_feed')
+
+@server.route("/video_feed")
 def video_feed():
     """Will return the video feed from the camera
 
     Returns:
         Response: Response object with the video feed
     """
-    return Response(generate_camera_image(Camera()),
-                    mimetype='multipart/x-mixed-replace; boundary=frame')
+    return Response(
+        generate_camera_image(Camera()),
+        mimetype="multipart/x-mixed-replace; boundary=frame",
+    )
 
 
-app.layout = html.Div(children=[
-    html.H1("Remotesteuerung des Auto"),
-    html.Div(children="Das Auto kann mit den Tasten WSAD gesteuert werden"),
-    html.Div(
-        [Keyboard(id="keyboard_down"), html.Div(id="output_down")],
-    ),
-    html.Div(
-        [Keyboard(id="keyboard_up"), html.Div(id="output_up")]
-    ),
-    html.H2("Festlegen der Geschwindigkeit"),
-    html.Div([
-        html.Button('Speed = 20', id='btn-nclicks-1', n_clicks=0, style={
-                    'font-size': '12px', 'width': '140px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-        html.Button('Speed = 30', id='btn-nclicks-2', n_clicks=0, style={
-                    'font-size': '12px', 'width': '140px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-        html.Button('Speed = 40', id='btn-nclicks-3', n_clicks=0, style={
-                    'font-size': '12px', 'width': '140px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-        html.Div(id='container-button-timestamp')
-    ]),
-    html.H2("Weitere Einstellungen"),
-    html.Div([
-        html.Button('Rücklenken der Frontmotoren deaktivieren', id='angle-button-press', n_clicks=0, style={
-                    'font-size': '12px', 'width': '140px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-        html.Button('Klicken für die Bildaufnahme', id='take-images-button', n_clicks=0, style={
-                    'font-size': '12px', 'width': '140px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-        html.Button('SERVER SHUTDOWN', id='stop-button-press', n_clicks=0, style={
-                    'font-size': '12px', 'width': '140px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-    ]),
-    html.H2('Einstellungen der Sensitivität des Lenkwinkels'),
-    html.Div([
-        dcc.Slider(1, 45, 1,
-                   value=10,
-                   marks=None,
-                   tooltip={"placement": "bottom", "always_visible": False},
-                   id='my-slider'
-                   ),
-        html.Div(id='slider-output-container')
-    ], style={
-        'font-size': '12px', 'width': '700px', 'display': 'inline-block', 'margin-bottom': '10px', 'margin-right': '5px', 'height': '37px', 'verticalAlign': 'top'}),
-    dcc.Store(id='intermediate-value-speed'),
-    dcc.Store(id='intermediate-value-return-angle'),
-    html.Div([
-        html.H2("Kamera Feed"),
-        html.Img(src="/video_feed",style={'width': '30%', "border": "2px black solid"})
-    ])
-]
+app.layout = html.Div(
+    children=[
+        html.H1("Remotesteuerung des Auto"),
+        html.Div(children="Das Auto kann mit den Tasten WSAD gesteuert werden"),
+        html.Div(
+            [Keyboard(id="keyboard_down"), html.Div(id="output_down")],
+        ),
+        html.Div([Keyboard(id="keyboard_up"), html.Div(id="output_up")]),
+        html.H2("Festlegen der Geschwindigkeit"),
+        html.Div(
+            [
+                html.Button(
+                    "Speed = 20",
+                    id="btn-nclicks-1",
+                    n_clicks=0,
+                    style={
+                        "font-size": "12px",
+                        "width": "140px",
+                        "display": "inline-block",
+                        "margin-bottom": "10px",
+                        "margin-right": "5px",
+                        "height": "37px",
+                        "verticalAlign": "top",
+                    },
+                ),
+                html.Button(
+                    "Speed = 30",
+                    id="btn-nclicks-2",
+                    n_clicks=0,
+                    style={
+                        "font-size": "12px",
+                        "width": "140px",
+                        "display": "inline-block",
+                        "margin-bottom": "10px",
+                        "margin-right": "5px",
+                        "height": "37px",
+                        "verticalAlign": "top",
+                    },
+                ),
+                html.Button(
+                    "Speed = 40",
+                    id="btn-nclicks-3",
+                    n_clicks=0,
+                    style={
+                        "font-size": "12px",
+                        "width": "140px",
+                        "display": "inline-block",
+                        "margin-bottom": "10px",
+                        "margin-right": "5px",
+                        "height": "37px",
+                        "verticalAlign": "top",
+                    },
+                ),
+                html.Div(id="container-button-timestamp"),
+            ]
+        ),
+        html.H2("Weitere Einstellungen"),
+        html.Div(
+            [
+                html.Button(
+                    "Rücklenken der Frontmotoren deaktivieren",
+                    id="angle-button-press",
+                    n_clicks=0,
+                    style={
+                        "font-size": "12px",
+                        "width": "140px",
+                        "display": "inline-block",
+                        "margin-bottom": "10px",
+                        "margin-right": "5px",
+                        "height": "37px",
+                        "verticalAlign": "top",
+                    },
+                ),
+                html.Button(
+                    "Klicken für die Bildaufnahme",
+                    id="take-images-button",
+                    n_clicks=0,
+                    style={
+                        "font-size": "12px",
+                        "width": "140px",
+                        "display": "inline-block",
+                        "margin-bottom": "10px",
+                        "margin-right": "5px",
+                        "height": "37px",
+                        "verticalAlign": "top",
+                    },
+                ),
+                html.Button(
+                    "SERVER SHUTDOWN",
+                    id="stop-button-press",
+                    n_clicks=0,
+                    style={
+                        "font-size": "12px",
+                        "width": "140px",
+                        "display": "inline-block",
+                        "margin-bottom": "10px",
+                        "margin-right": "5px",
+                        "height": "37px",
+                        "verticalAlign": "top",
+                    },
+                ),
+            ]
+        ),
+        html.H2("Einstellungen der Sensitivität des Lenkwinkels"),
+        html.Div(
+            [
+                dcc.Slider(
+                    1,
+                    45,
+                    1,
+                    value=10,
+                    marks=None,
+                    tooltip={"placement": "bottom", "always_visible": False},
+                    id="my-slider",
+                ),
+                html.Div(id="slider-output-container"),
+            ],
+            style={
+                "font-size": "12px",
+                "width": "700px",
+                "display": "inline-block",
+                "margin-bottom": "10px",
+                "margin-right": "5px",
+                "height": "37px",
+                "verticalAlign": "top",
+            },
+        ),
+        dcc.Store(id="intermediate-value-speed"),
+        dcc.Store(id="intermediate-value-return-angle"),
+        html.Div(
+            [
+                html.H2("Kamera Feed"),
+                html.Img(
+                    src="/video_feed",
+                    style={"width": "30%", "border": "2px black solid"},
+                ),
+            ]
+        ),
+    ]
 )
+
 
 @app.callback(
     Output("output_down", "children"),
-    [Input("keyboard_down", "n_keydowns"),
-     Input('intermediate-value-speed', 'data'),
-     Input('my-slider', 'value')],
-    [State("keyboard_down", "keydown"),
-     ])
+    [
+        Input("keyboard_down", "n_keydowns"),
+        Input("intermediate-value-speed", "data"),
+        Input("my-slider", "value"),
+    ],
+    [
+        State("keyboard_down", "keydown"),
+    ],
+)
 def keydown(n_keydowns, chosen_speed, slider_value, event_keydown):
     """Will return the keydown event from the keyboard
 
@@ -176,9 +281,12 @@ def keydown(n_keydowns, chosen_speed, slider_value, event_keydown):
 
 @app.callback(
     Output("output_up", "children"),
-    [Input("keyboard_down", "n_keyups"),
-     Input('intermediate-value-return-angle', 'data')],
-    [State("keyboard_down", "keyup")])
+    [
+        Input("keyboard_down", "n_keyups"),
+        Input("intermediate-value-return-angle", "data"),
+    ],
+    [State("keyboard_down", "keyup")],
+)
 def keyup(n_keydowns, intermediate_value_return_angle, event_release_key):
     """Will return the keyup event from the keyboard
 
@@ -207,12 +315,15 @@ def keyup(n_keydowns, intermediate_value_return_angle, event_release_key):
             return "d-up"
     return json.dumps(event_release_key)
 
+
 @app.callback(
-    [Output('container-button-timestamp', 'children'),
-     Output('intermediate-value-speed', 'data')],
-    Input('btn-nclicks-1', 'n_clicks'),
-    Input('btn-nclicks-2', 'n_clicks'),
-    Input('btn-nclicks-3', 'n_clicks'),
+    [
+        Output("container-button-timestamp", "children"),
+        Output("intermediate-value-speed", "data"),
+    ],
+    Input("btn-nclicks-1", "n_clicks"),
+    Input("btn-nclicks-2", "n_clicks"),
+    Input("btn-nclicks-3", "n_clicks"),
 )
 def displayClick(btn1, btn2, btn3):
     """Will return the speed of the car that is chosen by pressing the buttons
@@ -226,22 +337,25 @@ def displayClick(btn1, btn2, btn3):
         html.Div: Div with the speed of the car as a string
         int: Speed of the car
     """
-    changed_id = [p['prop_id'] for p in callback_context.triggered][0]
-    if 'btn-nclicks-1' in changed_id:
+    changed_id = [p["prop_id"] for p in callback_context.triggered][0]
+    if "btn-nclicks-1" in changed_id:
         chosen_speed = 20
-        msg = 'Gewählte Geschwindigkeit ist 20'
-    elif 'btn-nclicks-2' in changed_id:
+        msg = "Gewählte Geschwindigkeit ist 20"
+    elif "btn-nclicks-2" in changed_id:
         chosen_speed = 30
-        msg = 'Gewählte Geschwindigkeit ist 30'
-    elif 'btn-nclicks-3' in changed_id:
+        msg = "Gewählte Geschwindigkeit ist 30"
+    elif "btn-nclicks-3" in changed_id:
         chosen_speed = 40
-        msg = 'Gewählte Geschwindigkeit ist 40'
+        msg = "Gewählte Geschwindigkeit ist 40"
     else:
         chosen_speed = 30
-        msg = 'Gewählte Geschwindigkeit ist 30'
+        msg = "Gewählte Geschwindigkeit ist 30"
     return [html.Div(msg), chosen_speed]
 
-@app.callback(Output('stop-button-press', 'children'), Input("stop-button-press", "n_clicks"))
+
+@app.callback(
+    Output("stop-button-press", "children"), Input("stop-button-press", "n_clicks")
+)
 def shutdown(n_clicks):
     """Will shutdown the server
 
@@ -260,7 +374,9 @@ def shutdown(n_clicks):
     return html.Div(msg)
 
 
-@app.callback(Output('take-images-button', 'children'), Input("take-images-button", "n_clicks"))
+@app.callback(
+    Output("take-images-button", "children"), Input("take-images-button", "n_clicks")
+)
 def trigger_image_button(n_clicks):
     """Will change take_image to True or False depending on the click of the button
 
@@ -279,9 +395,13 @@ def trigger_image_button(n_clicks):
         return html.Div("Bilder werden aufgenommen")
 
 
-@app.callback([Output('angle-button-press', 'children'),
-               Output('intermediate-value-return-angle', 'data')],
-              Input("angle-button-press", "n_clicks"))
+@app.callback(
+    [
+        Output("angle-button-press", "children"),
+        Output("intermediate-value-return-angle", "data"),
+    ],
+    Input("angle-button-press", "n_clicks"),
+)
 def trigger_image_button(n_clicks):
     """Will change intermediate-value-return-angle to True or False depending on the click of the button
 
@@ -300,22 +420,22 @@ def trigger_image_button(n_clicks):
 
 
 @app.callback(
-    Output('slider-output-container', 'children'),
-    Input('my-slider', 'value'))
+    Output("slider-output-container", "children"), Input("my-slider", "value")
+)
 def update_output(value):
     return 'Die gewählte Sensitivität für das Lenken ist: "{}"'.format(value)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     print("RUNNING")
     try:
         car.shake_front_wheels(3)
     except:
-        print('Auto nicht bereit! Womöglich eine fehlende Konfig-Parameter')
+        print("Auto nicht bereit! Womöglich eine fehlende Konfig-Parameter")
 
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     s.connect(("8.8.8.8", 80))
     ipaddress = s.getsockname()[0]
-    print('ip-Address:',ipaddress)
+    print("ip-Address:", ipaddress)
     s.close()
     app.run_server(host=ipaddress, port=8050, debug=True)

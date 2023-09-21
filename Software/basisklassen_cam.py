@@ -12,15 +12,16 @@ import cv2
 
 
 class Camera(object):
-
-    def __init__(self,
-                 devicenumber: int = 0,
-                 buffersize: int = 1,
-                 skip_frame: int = 0,
-                 height: int = None,
-                 width: int = None,
-                 flip: bool = True,
-                 colorspace: str = 'bgr') -> None:
+    def __init__(
+        self,
+        devicenumber: int = 0,
+        buffersize: int = 1,
+        skip_frame: int = 0,
+        height: int = None,
+        width: int = None,
+        flip: bool = True,
+        colorspace: str = "bgr",
+    ) -> None:
         """Initializes Camera
 
         Args:
@@ -32,11 +33,11 @@ class Camera(object):
             width (int, optional): height. Defaults to None -> width defaults to camera
             flip (bool, optional): mirrow image on the horizonal axis. Defaults to True.
             colorspace (str, optional): 'bgr', 'rgb', 'gray' Defaults to 'bgr'.
-            
+
         Note:
-            Note: Some camera do not support a free choice of height and width. 
-            When trying to set width or height, they default to supported formats. 
-            This does not concern the camera used on the RPi! 
+            Note: Some camera do not support a free choice of height and width.
+            When trying to set width or height, they default to supported formats.
+            This does not concern the camera used on the RPi!
         """
         self.__devicenumber = devicenumber
         self.__VideoCapture = cv2.VideoCapture(self.__devicenumber)
@@ -49,7 +50,7 @@ class Camera(object):
         self.__imgsize = (width_active, height_active)
         self.__VideoCapture.set(cv2.CAP_PROP_BUFFERSIZE, buffersize)
         self.__flip = flip
-        self.__colorspace = colorspace or 'bgr'
+        self.__colorspace = colorspace or "bgr"
         self.__skip_frame = skip_frame
 
     def get_size(self) -> tuple:
@@ -78,9 +79,9 @@ class Camera(object):
             _, frame = self.__VideoCapture.read()
             if self.__flip:
                 frame = cv2.flip(frame, -1)
-            if self.__colorspace == 'rgb':
+            if self.__colorspace == "rgb":
                 frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-            elif self.__colorspace == 'gray':
+            elif self.__colorspace == "gray":
                 frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
             else:
                 pass
@@ -96,8 +97,7 @@ class Camera(object):
         return flag
 
     def release(self) -> None:
-        """Releases camera and allows other processes to access it_
-        """
+        """Releases camera and allows other processes to access it_"""
         self.__VideoCapture.release()
 
 
@@ -106,9 +106,9 @@ if __name__ == "__main__":
     cam = Camera()
     while True:
         img = cam.get_frame()
-        cv2.imshow('image', img)
-        if cv2.waitKey(1) & 0xFF == ord('q'):
+        cv2.imshow("image", img)
+        if cv2.waitKey(1) & 0xFF == ord("q"):
             break
     cam.release()
-    print(' - camera released')
+    print(" - camera released")
     cv2.destroyAllWindows()
