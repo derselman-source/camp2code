@@ -438,4 +438,4 @@ if __name__ == "__main__":
     ipaddress = s.getsockname()[0]
     print("ip-Address:", ipaddress)
     s.close()
-    app.run_server(host=ipaddress, port=8050, debug=True)
+    app.run_server(host=ipaddress, port=8050, debug=False)
