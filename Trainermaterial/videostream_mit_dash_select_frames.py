@@ -27,7 +27,7 @@ from experimental_camera_classes import MyCam, MyCam2
 
 # MyCam
 # stellt bereit Transformer bereit
-my_camera = MyCam(flip=False, height=480, width=640)
+#my_camera = MyCam(flip=False, height=480, width=640)
 
 # MyCam2
 # Transformer müssen angelegt werden.
