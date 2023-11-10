@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset='UTF-8'>
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -18,6 +19,7 @@
 
     <title>example page</title>
 </head>
+
 <body>
     <div>
         <small>
@@ -30,22 +32,24 @@
         <a href="{{url_for('new_entry')}}">NEUER EINTRAG</a>
         <a href="{{url_for('jokes')}}" style="">Witz</a>
     </div>
-    <div class = "content">
+    <div class="content">
         {% block content %}
         {%endblock%}
     </div>
-        <div class="topnav">
-            <br>
-        </div>
+    <div class="topnav">
+        <br>
+    </div>
     <div>
         <small>
             Dies ist ein Beispiel für die Verwendung von CSS.
             <br>
             <br>
             {% block comment %}
-            Für diese Seite gibt es keine Hinweise. (Jinja default Child-Block) <!--default, falls im Child-Template der Block comment fehlt-->
+            Für diese Seite gibt es keine Hinweise. (Jinja default Child-Block)
+            <!--default, falls im Child-Template der Block comment fehlt-->
             {%endblock%}
         </small>
     </div>
 </body>
+
 </html>
