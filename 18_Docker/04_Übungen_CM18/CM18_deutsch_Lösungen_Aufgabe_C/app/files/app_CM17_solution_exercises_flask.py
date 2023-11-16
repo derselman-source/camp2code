@@ -1,16 +1,22 @@
-from flask import Flask, render_template, abort, redirect, url_for, jsonify
+# Bespiellösung CM17
+# Nutzt als Templateordner '/templates_inherited'
+
+from flask import Flask, render_template, abort, redirect, url_for, jsonify, request
 import datamodel as dm
 from datetime import datetime
+import requests
 
 print(dir(dm))
 print(dm.MyListDB)
 db = dm.MyListDB(filename_json="datamodel.json")
 
-app = Flask(__name__, template_folder="templates")  # Setzen des Ordners für templates, default ist templates
+# ------------------
+# App als Lösung des Coach Markets 17
+# ------------------
 
-# ------------------
-# App als Lösung des Coach Markets 16
-# ------------------
+app = Flask(
+    __name__, template_folder="templates_inherited"
+)  # Setzen des Ordners für templates, default ist templates
 
 
 # Datum und Uhrzeit werden als einfache Variablen übergeben
@@ -45,12 +51,15 @@ def entry(index):
     """Anzeige des Inhaltes eines Dictionaries als Element einer Liste
     und Links für nächsten und vorherigen Eintrag"""
     try:
-        return render_template("template_entry.html", entry=db[index], index=index, max_index=len(db) - 1)
+        return render_template(
+            "template_entry.html", entry=db[index], index=index, max_index=len(db) - 1
+        )
     except IndexError:
         abort(404)  # HTTP-Error: Not found!
         # Alternative könnte man hier auf entries redirecten ;-)
 
 
+# nicht Teil der urspünglichen Aufgabe
 @app.route("/entry/")
 def entry_():
     """Redirect für nicht existierenden Eintrag"""
@@ -62,7 +71,6 @@ def entry_():
 # -------------
 
 # Aufgabe: Übermittelung und Empfang von Daten mittels der HTTP-Methode POST
-from flask import request, redirect, url_for
 
 
 @app.route("/new_entry", methods=["GET", "POST"])
@@ -71,7 +79,18 @@ def new_entry():
         return render_template("template_new_entry.html")
     else:  # "POST"
         db.refresh()
-        db.append(dict(request.form))  # request.form erlaubt den Zugriff auf den Inhalt des Formulars
+        form = (
+            request.form
+        )  # request.form erlaubt den Zugriff auf den Inhalt des Formulars
+        name = form["name"]
+        familyname = form["familyname"]
+        food = form["food"]
+        new_entry = {"name": name, "familyname": familyname, "food": food}
+        db.append(new_entry)
+        # Alternative kompakte Schreibweise
+        """  db.append(
+            dict(request.form)
+        )  """
         db.save_to_file()
         print(f" - /new_entry: {new_entry}")
         return redirect(url_for("entry", index=len(db) - 1))
@@ -85,7 +104,12 @@ def remove_entry(index):
     db.refresh()
     if request.method == "GET":
         try:
-            return render_template("template_remove_entry.html", entry=db[index], index=index, max_index=len(db) - 1)
+            return render_template(
+                "template_remove_entry.html",
+                entry=db[index],
+                index=index,
+                max_index=len(db) - 1,
+            )
         except IndexError:
             abort(404)  # HTTP-Error: Not found!
             # Alternativ könnte man hier auf entries redirecten ;-)
@@ -99,22 +123,28 @@ def remove_entry(index):
 
 
 # Aufgabe: Einbinden einer Web-API-Abfrage in eine App
-import requests
+
 
 @app.route("/jokes")
 def jokes():
-    res = requests.get(f"https://v2.jokeapi.dev/joke/Any?blacklistFlags=religious,racist,sexist,explicit&type=single")
+    res = requests.get(
+        f"https://v2.jokeapi.dev/joke/Any?blacklistFlags=religious,racist,sexist,explicit&type=single"
+    )
     print(f" - /jokes: {res}")
     if res.status_code == 200:
         joke = res.json()["joke"]
         return render_template("template_joke.html", joke=joke)
     else:
-        return render_template("template_joke.html", joke="FEHLER")
+        return render_template(
+            "template_joke.html", joke=f"FEHLER mit Statuscode {res.status_code}"
+        )
+
 
 if __name__ == "__main__":
-    app.template_folder = "templates_inherited"
+    # Alternative um template_folder zu setzen
+    # app.template_folder = "templates_inherited"
     print("DATA:")
     print(db)
     print("URL MAP:")
     print(app.url_map)
-    app.run(host="0.0.0.0", port="5000", debug=True)
+    app.run(host="127.0.0.1", port="5000", debug=True)
