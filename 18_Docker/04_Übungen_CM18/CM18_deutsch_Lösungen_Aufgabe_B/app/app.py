@@ -1,4 +1,5 @@
 from flask import Flask, url_for, request
+from module1 import transform_string
 
 app = Flask(__name__)
 
@@ -14,11 +15,11 @@ def hello():
     """
 
 
-@app.route('/', methods=['POST'])
+@app.route("/", methods=["POST"])
 def my_form_post():
-    text = request.form['text']
-    processed_text = ''.join(e for e in text if e.isalnum())
-    return hello_name(processed_text)
+    text = request.form["text"]
+    processed_text = "".join(e for e in text if e.isalnum())
+    return transform_string(processed_text)
 
 
 @app.route("/hello/<name>")
