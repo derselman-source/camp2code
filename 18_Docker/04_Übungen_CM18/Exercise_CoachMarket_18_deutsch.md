@@ -81,12 +81,6 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0")
 ```
 
-Für die Installation von Flask benötigt man folgenden Befehl:
-
-```         
-pip3 install Flask
-```
-
 ## Vorgehen
 
 Das gesammte vorgehen kann auch in der Präsentation nachvollzogen werden.
@@ -96,6 +90,12 @@ Das gesammte vorgehen kann auch in der Präsentation nachvollzogen werden.
 **A2**: Ordnerstruktur anlegen. Wechseln Sie in das Verzeichnis mit dem Befehl `cd`
 
 **A3**: Dockerfile erstellen
+
+Verwenden Sie für die Installation von Flask die folgenden Pakete.
+```         
+Flask== 2.1.1
+Werkzeug == 2.2.2
+```
 
 **A4**: Image erzeugen (Nicht auf duckerhub.com veröffentlichen, sondern lokal nutzen!)
 

@@ -9,7 +9,7 @@ In der Lösung wurde ein Ordner app und files angelegt. In app befindet sich das
 
 **2.**: Dockerfile schreiben
 
-siehe Dockerfile in der Lösung.
+siehe Dockerfile_Lösung
 
 **3.**: Image erzeugen (Nicht auf duckerhub.com veröffentlichen, sondern lokal nutzen!)
 
