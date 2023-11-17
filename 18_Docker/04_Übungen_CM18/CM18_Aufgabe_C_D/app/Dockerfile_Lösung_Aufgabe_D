@@ -8,9 +8,9 @@ FROM python:3.9
 # set the working directory in the container
 WORKDIR /root/
 
-RUN apt update -y
-RUN apt-get install python3.9 -y
-RUN apt install -y python3-pip
+# RUN apt update -y
+# RUN apt-get install python3.9 -y
+# RUN apt install -y python3-pip
 
 # copy and install the dependencies file to the working directory
 COPY requirements.txt .
