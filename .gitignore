@@ -20,3 +20,6 @@ __pycache__/
 # IPython
 profile_default/
 ipython_config.py
+
+# folders named like this
+**/tf_logs/
