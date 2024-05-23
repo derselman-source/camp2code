@@ -8,7 +8,9 @@ db = dm.MyListDB(
     filename_json=r"16_Web_Development_Flask\04_Übungen_CM16\datamodel.json"
 )  # Passe deinen Pfad entsprechend an
 
-app = Flask(__name__, template_folder="templates")  # Setzen des Ordners für templates, default ist templates
+app = Flask(
+    __name__, template_folder="templates_solution"
+)  # Setzen des Ordners für templates, default ist templates
 
 
 # Teillösungen/Zwischenlösungen für einige Endpunkte
@@ -86,7 +88,9 @@ def entry(index):
     """Anzeige des Inhaltes eines Dictionaries als Element einer Liste
     und Links für nächsten und vorherigen Eintrag"""
     try:
-        return render_template("template_entry.html", entry=db[index], index=index, max_index=len(db) - 1)
+        return render_template(
+            "template_entry.html", entry=db[index], index=index, max_index=len(db) - 1
+        )
     except IndexError:
         abort(404)  # HTTP-Error: Not found!
         # Alternative könnte man hier auf entries redirecten ;-)
@@ -100,7 +104,7 @@ def entry_():
 
 
 if __name__ == "__main__":
-    app.template_folder = "templates"
+    # app.template_folder = "templates_solution"
     print("DATA:")
     print(db)
     print("URL MAP:")
