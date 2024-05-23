@@ -10,7 +10,7 @@ Folgende Ordner oder Files sind Teil der Übung.
 
 Die restlichen Files und Ordner sind Teil der Lösung.
 
--	templates_sulotion
+-	templates_solution
 -	app_CM16_solution_exercise_B_flask.py
 -	app_CM16_solution_exercise_C_jinja.py
 -	Exercise_Coachmarket_16_deutsch_Lösungen.ipynb
