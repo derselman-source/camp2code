@@ -16,7 +16,7 @@ api = Flask(__name__)
 def api_entry():
     db.refresh()  # refresh liest den Inhalt des Files neu
     if request.method == "GET":
-        print(f" - /entry: GET", len(db))
+        print(" - /entry: GET", len(db))
         return (
             jsonify(list(db)),
             200,
@@ -26,7 +26,7 @@ def api_entry():
         if not request.content_type:
             return {"msg": "Bad request, wrong Content-Type"}, 400
         elif not request.json.keys() == {"name", "familyname", "food"}:
-            print(f" - /entry: POST wrong", dict(request.json))
+            print(" - /entry: POST wrong", dict(request.json))
             return {"msg": "Bad request, wrong keys in content"}, 400
         else:
             db.append(dict(request.json))  # neuen Eintrag in Datenbank einfügen
@@ -41,14 +41,14 @@ def api_entry():
 def api_entry_index(index):
     db.refresh()  # refresh liest den Inhalt des Files neu
     if request.method == "GET":
-        print(f" - /entry/<int>: GET", index, len(db))
+        print(" - /entry/<int>: GET", index, len(db))
         if index < len(db):
             return jsonify(db[index]), 200
         else:
             return {"msg": f"Entry with index {index} does not exist."}, 404
 
     elif request.method == "DELETE":
-        print(f" - /entry/<int>: DELETE", index, len(db))
+        print(" - /entry/<int>: DELETE", index, len(db))
         if index < len(db):
             db.delete_by_index(index)  # neuen Eintrag in Datenbank einfügen
             db.save_to_file()  # Datenbank speichern
@@ -56,12 +56,12 @@ def api_entry_index(index):
         else:
             return {"msg": f"Entry with index {index} does not exist."}, 404
     else:
-        return {"msg": "Method not allowed. Only GET and POST allowed."}, 405
+        return {"msg": "Method not allowed. Only GET and DELETE allowed."}, 405
 
 
 @api.route("/")
 def root():
-    return "Running: " + __file__
+    return {"msg": "Running: " + __file__}
 
 
 if __name__ == "__main__":

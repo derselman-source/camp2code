@@ -7,19 +7,22 @@
 {% endblock %}
 
 {% block content %}
-<h3>Example 3</h3>
-<p>This is example 3.</p>
+{{ super() }}
+<h3>Example 3 (child3)</h3>
+<p>This is example 3. (child3) </p>
 {% endblock %}
 
 {% block footer %}
     {{ super() }}
     <br>
-    Kontakt: otto.hansen@mycompany.is 
+    Kontakt: otto.hansen@mycompany.is (child3)
 {% endblock %}
 
 {% block comment %}
 <hr>
 <p>
-    Dieses Dokument erweitert den Footer-Block des Base-Templates, da im Child-Template ein Footer-Block vorhanden ist und super() verwendet wird.
+    Erweiterung des Content- und des Footer-Blocks durch die Verwendung von super().
+    <br/>
+    Verwendung des Blocks add_head verändert den Style via CSS.
 </p>
 {% endblock %}

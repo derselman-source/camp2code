@@ -1,20 +1,21 @@
-# Bespiellösung CM17 APP
-# Nutzt als Templateordner '/templates_inherited_solutions'
+# Bespiellösung CM17
+# Nutzt als Templateordner '/templates_inherited'
 
-from flask import Flask, render_template, abort, redirect, url_for, jsonify
+from flask import Flask, render_template, abort, redirect, url_for, jsonify, request
 import datamodel as dm
 from datetime import datetime
+import requests
 
 print(dir(dm))
 print(dm.MyListDB)
 db = dm.MyListDB(filename_json="datamodel.json")
 
 # ------------------
-# App als Lösung des Coach Markets 16
+# App als Lösung des Coach Markets 17
 # ------------------
 
 app = Flask(
-    __name__, template_folder="templates"
+    __name__, template_folder="templates_inherited_solution"
 )  # Setzen des Ordners für templates, default ist templates
 
 
@@ -29,7 +30,7 @@ def start():
     return render_template("template_start.html", date=date, time=time)
 
 
-# Daten werden Template als Liste übergeben und dort mittels Jinja-Schleifen ausgewerte
+# Daten werden Template als Liste übergeben und dort mittels Jinja-Schleifen ausgewertet
 # Links mit url_for
 @app.route("/entries")
 def entries():
@@ -70,7 +71,6 @@ def entry_():
 # -------------
 
 # Aufgabe: Übermittelung und Empfang von Daten mittels der HTTP-Methode POST
-from flask import request, redirect, url_for
 
 
 @app.route("/new_entry", methods=["GET", "POST"])
@@ -79,15 +79,25 @@ def new_entry():
         return render_template("template_new_entry.html")
     else:  # "POST"
         db.refresh()
-        db.append(
-            dict(request.form)
+        form = (
+            request.form
         )  # request.form erlaubt den Zugriff auf den Inhalt des Formulars
+        name = form["name"]
+        familyname = form["familyname"]
+        food = form["food"]
+        new_entry = {"name": name, "familyname": familyname, "food": food}
+        db.append(new_entry)
+        # Alternative kompakte Schreibweise
+        """  db.append(
+            dict(request.form)
+        )  """
         db.save_to_file()
         print(f" - /new_entry: {new_entry}")
         return redirect(url_for("entry", index=len(db) - 1))
 
 
 # Aufgabe: Löschen eines Eintrag
+# Der HTML-Tag Form kann nicht in allen HTML-Versionen die Methode DELETE verwenden!
 @app.route("/remove_entry/<int:index>", methods=["GET", "POST"])
 def remove_entry(index):
     """Anzeige des Inhaltes eines Dictionaries als Element einer Liste
@@ -114,7 +124,6 @@ def remove_entry(index):
 
 
 # Aufgabe: Einbinden einer Web-API-Abfrage in eine App
-import requests
 
 
 @app.route("/jokes")
@@ -133,7 +142,8 @@ def jokes():
 
 
 if __name__ == "__main__":
-    app.template_folder = "templates_inherited_solutions"
+    # Alternative um template_folder zu setzen
+    # app.template_folder = "templates_inherited"
     print("DATA:")
     print(db)
     print("URL MAP:")

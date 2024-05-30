@@ -1,23 +1,21 @@
 {% extends "demo_template_base.html" %}
 {% block title %}Beispielseite2{% endblock %}
-{% block add_head %}
-<style>body {
-    background-color: lightblue;
-  }</style>
-{% endblock %}
 
 {% block content %}
-<h3>Example 2</h3>
-<p>This is example 2.</p>
+{{ super() }}
+<h3>Example 2 (child2)</h3>
+<p>This is example 2. (child2)</p>
 {% endblock %}
 
 {% block footer %}
-      Kontakt: jona.jonsdottir@mycompany.is 
+      Kontakt: jona.jonsdottir@mycompany.is (child2)
 {% endblock %}
 
 {% block comment %}
 <hr>
 <p>
-  Dieses Dokument ersetzt den Footer-Block des Base-Templates, da im Child-Template kein Footer-Block vorhanden ist. Zusätzlich wird die Hintergrundfarbe geändert, da im Child-Template ein Add-Head-Block vorhanden ist, der dieses bewirkt.
+  Ersetzen des Foot-Blocks, da im Child-Template ein Footer-Block vorhanden ist.
+  <br/>
+  Erweiterung des Content-Blocks des Base-Template durch die Verwendung von super().
 </p>
 {% endblock %}

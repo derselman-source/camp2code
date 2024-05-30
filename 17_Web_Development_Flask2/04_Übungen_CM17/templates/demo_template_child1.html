@@ -1,0 +1,20 @@
+{% extends 'demo_template_base.html' %}
+
+{% block title %}Beispielseite1{% endblock %}
+{% block add_head %}{% endblock %}
+
+{% block content %}
+<h3>Example 1 (child1)</h3>
+<p>This is example 1. (child1)</p>
+{% endblock %}
+
+<!-- Der block footer fehlt! -->
+
+{% block comment %}
+<hr>
+<p>
+    
+    Verwendung des Footer-Blocks des Base-Templates, da im Child-Template kein Footer-Block vorhanden ist.
+    
+</p>
+{% endblock %}

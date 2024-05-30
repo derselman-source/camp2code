@@ -29,7 +29,7 @@ def start():
     return render_template("template_start.html", date=date, time=time)
 
 
-# Daten werden Template als Liste übergeben und dort mittels Jinja-Schleifen ausgewerte
+# Daten werden Template als Liste übergeben und dort mittels Jinja-Schleifen ausgewertet
 # Links mit url_for
 @app.route("/entries")
 def entries():
