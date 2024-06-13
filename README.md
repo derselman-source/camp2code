@@ -1,6 +1,6 @@
-This repository is for the purpose of learning and organizing camp2code.
+This repository provides material vor the Camp2Code.
 
-There are different branches for the parts of the workshop series.
+Different branches serve differnt parts of the workshop series.
 
 - coachmarkets: Contains the content of the weekly sessions.
 - bootcamp: Contains the code for the bootcamp of the project.
