@@ -3,10 +3,10 @@
 ## Projekt Phase 1
 
 ### Inhalt:
-- Agende Projektphase 1 (Slides für einführenden Überblick)
-- Anleitung Projektphase 1 (Anleitung für Inbetriebnahme des Autos, Installation von Software, Einrichten einer Arbeitsumgebung)
-- Anforderungen (Beschreibung der Projektaufgabe)
-- Einführung Git/GitHub (optinale Einführung für die Verwendung von Git mit einem zentralen Github-Repository)
+- Agende_Projektphase1.pdf (Slides für einführenden Überblick)
+- Anleitung_Projektphase1.pdf (Anleitung für Inbetriebnahme des Autos, Installation von Software, Einrichten einer Arbeitsumgebung)
+- Anforderungen_Projektpahse1.pdf (Beschreibung der Projektaufgabe)
+- Einführung_Git_GitHub (optinale Einführung für die Verwendung von Git mit einem zentralen Github-Repository)
 - Ordner: software 
     - basisklassen.py (Die Basisklassen erlauben die Ansteuerung einzelnen Fahrzeugkomponenten.)
     - config.json (Konfigurationsfile)
