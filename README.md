@@ -7,7 +7,7 @@
 - Anleitung_Projektphase1.pdf (Anleitung für Inbetriebnahme des Autos, Installation von Software, Einrichten einer Arbeitsumgebung)
 - Anforderungen_Projektpahse1.pdf (Beschreibung der Projektaufgabe)
 - Einführung_Git_GitHub (optinale Einführung für die Verwendung von Git mit einem zentralen Github-Repository)
-- Ordner: software 
+- Ordner: Software 
     - basisklassen.py (Die Basisklassen erlauben die Ansteuerung einzelnen Fahrzeugkomponenten.)
     - config.json (Konfigurationsfile)
     - start_after_boot.py (Beispielfile für den automatischen Start eines Program nach dem Booten des RPi (Siehe Anleitung))
@@ -18,6 +18,6 @@
     - dash_example_2_dcc_plotly.py
     - dash_example_3_dcc_with_callbacks.py
     - dash_example_4_dbc_with_callbacks.py
-- Ordner: additional_material (Zusatzmaterial für Wiederholungen/Erklärungen etc.)
+- Ordner: Trainermaterial (Zusatzmaterial für Wiederholungen/Erklärungen etc.)
 
 
