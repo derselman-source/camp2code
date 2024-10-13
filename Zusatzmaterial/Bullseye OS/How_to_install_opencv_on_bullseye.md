@@ -10,4 +10,4 @@ sudo apt-get install libjasper-dev
 sudo apt-get install libqtgui4 
 sudo apt-get install libqt4-test
 
-pip3 install -U numpy
+pip3 install -U numpy==1.22.0
