@@ -25,6 +25,7 @@ app = Dash(__name__, server=server)
 
 my_camera = Camera(flip=False, height=480, width=640)
 
+
 # Folgender Generator gibt beim Aufruf den Byte des Bildes in JPG zurück
 # Es wird die Klasse Camera aus basisklassen_cam.py verwendet.
 def generate_camera_image(camera):
@@ -93,4 +94,4 @@ def get_ip():
 if __name__ == "__main__":
 
     ipaddress = get_ip()
-    app.run_server(host=ipaddress, debug=True, port=8080)
+    app.run_server(host=ipaddress, debug=False, port=8080)
