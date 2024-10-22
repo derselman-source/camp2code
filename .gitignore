@@ -26,3 +26,7 @@ ipython_config.py
 test_to_be_deleted.ipynb
 
 .vscode
+
+.venv
+
+*.png
