@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='UTF-8'>
+    <title>example page</title>
+</head>
+<body>
+    <p>
+        <small>
+            Dies ist eine Beispielwebseite für den Coachmarket 17 "Building Web-Applications II."
+        </small>
+    </p>
+    <p>
+        <small>
+            <a href="{{url_for('startI')}}">START</a> | <a href="{{url_for('entriesI')}}">LISTE</a> | <a href="{{url_for('new_entry')}}"> NEUER EINTRAG</a>
+        </small>
+    </p>
+    {% block content %}
+    {%endblock%}
+    </p>
+</body>
+</html>
