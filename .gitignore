@@ -2,3 +2,10 @@
 .vscode
 .venv
 *.venv
+*.toc
+*.pyc
+*.zip
+*.pyz
+*.manifest
+*.pkg
+*.exe
