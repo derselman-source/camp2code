@@ -20,3 +20,10 @@ __pycache__/
 # IPython
 profile_default/
 ipython_config.py
+
+*.venv
+*.env
+*venv
+*env
+
+*.vscode
