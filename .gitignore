@@ -27,3 +27,6 @@ ipython_config.py
 *env
 
 *.vscode
+*README.md
+*.json
+
