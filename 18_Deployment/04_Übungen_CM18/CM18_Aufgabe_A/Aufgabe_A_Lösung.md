@@ -25,6 +25,12 @@ In den Ordner `app` navigieren.
 ```
 docker build -t myapp .
 ```
+| Teil           | Bedeutung                                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `docker build` | Startet den Build-Prozess, um ein Docker-Image zu erstellen.                                                             |
+| `-t myapp`     | Gibt dem Image einen **Namen** (`myapp`). Das `-t` steht für „tag“.                                                      |
+| `.`            | Der **Build-Kontext**: Das ist das aktuelle Verzeichnis (enthält z. B. das `Dockerfile`, `app/`, `requirements/`, etc.). |
+
 
 Anzeigen der Images:
 
@@ -38,6 +44,13 @@ docker images
 ```
 docker container run -d -p 5555:5000 --name myapp myapp
 ```
+| Teil                   | Bedeutung                                                                                                               |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `docker container run` | Startet einen neuen Container.                                                                                          |
+| `-d`                   | „Detached Mode“ – Container läuft im Hintergrund (kein Terminal-Bindung).                                               |
+| `-p 5555:5000`         | Port-Weiterleitung: <br>Port **5555** auf dem Host wird an Port **5000** im Container weitergeleitet.                   |
+| `--name myapp`         | Gibt dem Container den Namen `myapp` (zur späteren Referenz, z. B. `docker stop myapp`).                                |
+| `myapp`                | Das Image, aus dem der Container gestartet wird (du musst es vorher gebaut haben, z. B. per `docker build -t myapp .`). |
 
 Läuft der Container?
 ```
@@ -46,7 +59,7 @@ docker ps
 
 **A6**: Webseite auf einem anderen Gerät aufrufen
 
-Über die IP abrufen und anschauen.
+Über die IP abrufen und anschauen im Browser. (0.0.0.0:5555)
 
 **A7**: Kopieren des Files app.py aus dem Container
 
