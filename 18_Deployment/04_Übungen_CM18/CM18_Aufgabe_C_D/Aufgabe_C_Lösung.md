@@ -3,7 +3,11 @@
 Diese Lösung gibt die Schritte zum lösen der Aufgabe an.
 
 **C1**: Flask app aus CM17 starten und mit dem in Flask integrierten Entwicklungsserver kurz testen.
-Beenden Sie die App wieder.
+Beenden Sie die App wieder: 
+
+```bash
+python app_CM17_solution_exercises_flask.py
+```
 
 **C2**: Starten Sie die App mit Gunicorn
 
@@ -39,7 +43,8 @@ pip install waitress
 Dieser Befehl gibt an, dass Waitress die app-Instanz aus dem wsgi-Modul bereitstellen und auf Host 0.0.0.0 und Port 3333 hören soll. In diesem Fall bleibt die wsgi.py-Datei wie zuvor:
 
 ``` bash
-waitress-serve --listen=0.0.0.0:3333 wsgi:app
+waitress-serve --listen=0.0.0.0:3333 wsgi:app # Dies ist der Befehl, wie er allgemein verwendet wird um eine Flask-App mit Waitress zu starten. Das läuft so nicht, da die app-Instanz in der Datei app_CM17_solution_exercises_flask.py definiert ist. Daher muss der Befehl angepasst werden:
+waitress-serve --listen=0.0.0.0:3333 app_CM17_solution_exercises_flask:app # Das ist der befehltene Befehl, um die Flask-App mit Waitress zu starten.
 ```
 
 
